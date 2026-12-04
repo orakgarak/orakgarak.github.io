@@ -28,7 +28,7 @@ html:lang(ja) .display,html:lang(zh) .display{font-family:inherit;font-weight:90
 
 header{position:fixed;inset:0 0 auto 0;z-index:20;background:rgba(13,11,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-header .brand img{height:44px}
+header .brand img{height:40px;width:auto}
 nav{display:flex;align-items:center;gap:22px}
 nav a{text-decoration:none;font-weight:700;font-size:15px;color:var(--muted);transition:color .2s}
 nav a:hover{color:var(--pink)}
@@ -38,11 +38,11 @@ nav a:hover{color:var(--pink)}
 .lang select{appearance:none;background:#241d30;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:7px 30px 7px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .lang::after{content:"";position:absolute;right:12px;top:50%;margin-top:-2px;border:5px solid transparent;border-top-color:var(--muted);border-bottom:0;pointer-events:none}
 
-.hero{position:relative;min-height:min(100vh,860px);display:flex;align-items:flex-end;background:url(img/baek-hero.jpg) center right/cover no-repeat;padding:140px 0 90px}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,11,20,.96) 0%,rgba(13,11,20,.7) 38%,rgba(13,11,20,0) 70%),linear-gradient(0deg,var(--bg) 0%,rgba(13,11,20,0) 35%)}
+.hero{position:relative;min-height:min(100vh,820px);display:flex;align-items:center;text-align:center;padding:120px 0 80px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(255,31,143,.28),rgba(13,11,20,0) 60%),radial-gradient(circle,rgba(255,255,255,.06) 1.5px,transparent 1.6px) 0 0/26px 26px,var(--bg)}
 .hero .wrap{position:relative;width:100%}
-.hero .studio{width:min(520px,90%);filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
-.hero p{max-width:520px;font-size:22px;font-weight:700;color:#efe6fa;margin:18px 0 30px}
+.hero .studio{width:min(880px,92%);margin:0 auto;filter:drop-shadow(0 18px 40px rgba(0,0,0,.6));animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+.hero p{font-size:24px;font-weight:700;color:#efe6fa;margin:34px auto 34px}
 .btn{display:inline-block;padding:15px 30px;border-radius:14px;font-weight:900;text-decoration:none;transition:transform .15s}
 .btn-main{background:var(--yellow);color:#1a1200;box-shadow:0 6px 0 #b8901a}
 .btn-ghost{border:2px solid var(--text);margin-left:12px}
@@ -85,7 +85,7 @@ h2{font-size:clamp(34px,5vw,54px);margin:8px 0 40px;line-height:1.15}
 .contact .btn.dark{background:#1a1222;color:#fff;box-shadow:0 6px 0 #000}
 
 footer{padding:60px 0 50px;color:var(--muted);font-size:14px;text-align:center}
-footer img{height:60px;margin:0 auto 16px}
+footer img{height:48px;width:auto;margin:0 auto 16px}
 footer .row{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
 footer .row a{text-decoration:none}
 footer .row a:hover{color:var(--pink)}
@@ -95,11 +95,10 @@ footer .row a:hover{color:var(--pink)}
   .game,.game.flip{grid-template-columns:1fr}
   .game.flip .info{order:0}
   .shots{grid-template-columns:repeat(2,1fr)}
-  .hero{background-position:72% center;min-height:min(100vh,720px)}
-  .hero::before{background:linear-gradient(0deg,rgba(13,11,20,.98) 25%,rgba(13,11,20,.55) 70%,rgba(13,11,20,.2))}
-  .btn-ghost{margin:12px 0 0}
+  .hero{min-height:min(100vh,620px)}
+  .hero p{font-size:19px}
 }
-@media (max-width:560px){ header .brand img{height:34px} nav{gap:12px} nav .yt span{display:none} }
+@media (max-width:560px){ header .brand img{height:30px} nav{gap:12px} nav .yt span{display:none} .btn-ghost{margin-left:8px} .btn{padding:13px 20px} }
 </style>
 </head>
 <body>
