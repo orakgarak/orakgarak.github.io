@@ -68,7 +68,8 @@ h2{font-size:clamp(34px,5vw,54px);margin:8px 0 40px;line-height:1.15}
 .game.flip .info{order:2}
 .game .art{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/9;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.55),8px 8px 0 var(--pink)}
 .game .art>img{width:100%;height:100%;object-fit:cover}
-.game.pomo .art{box-shadow:0 20px 60px rgba(0,0,0,.55),8px 8px 0 var(--yellow)}
+.game.pomo .art{box-shadow:0 20px 60px rgba(0,0,0,.55),8px 8px 0 var(--yellow);aspect-ratio:20/9}
+.shots[data-game="pomo"] img{aspect-ratio:20/9}
 .game.pelican .art{box-shadow:0 20px 60px rgba(0,0,0,.55),8px 8px 0 #8f1010}
 .game.pelican .tag.hot{background:#8f1010}
 .game .logo{max-width:min(440px,100%);margin-bottom:18px}
@@ -160,7 +161,7 @@ footer .row a:hover{color:var(--pink)}
         <div class="tags"><span class="tag hot" data-i="soon"></span><span class="tag">Android</span><span class="tag">iOS</span><span class="tag" data-i="puzzle"></span></div>
         <div class="links"><a href="https://statuesque-impulse-f19.notion.site/Pomodieci-Privacy-Policy-42134cc29fb78016ab04f97346b36e1d" data-i="privacy"></a></div>
       </div>
-      <div class="art"><img src="img/pomodieci_01_title.jpg" alt="Pomodieci"></div>
+      <div class="art"><img src="img/pomodieci_android_02_drag_select.jpg" alt="Pomodieci"></div>
     </div>
     <div class="shots" data-game="pomo"></div>
 
@@ -198,7 +199,7 @@ footer .row a:hover{color:var(--pink)}
 <div class="lightbox" id="lb"><img alt=""></div>
 
 <script>
-const SHOTS={baek:["baek_08_workshop.jpg","baek_03_combat_flamethrower.jpg","baek_04_levelup_cards.jpg","baek_05_tank_domain.jpg"],pomo:["pomodieci_02_play_bundle_preview.jpg","pomodieci_03_play_sale.jpg","pomodieci_04_market.jpg","pomodieci_05_shop_upgrade.jpg"],pelican:["pelican_01_tiled_corridor.jpg","pelican_03_hiding_storage.jpg","pelican_04_doorway_watcher.jpg","pelican_05_hiding_office.jpg"]};
+const SHOTS={baek:["baek_08_workshop.jpg","baek_03_combat_flamethrower.jpg","baek_04_levelup_cards.jpg","baek_05_tank_domain.jpg"],pomo:["pomodieci_android_01_customer_intro.jpg","pomodieci_android_03_goal_reached.jpg","pomodieci_android_04_market_card.jpg","pomodieci_android_05_shop_upgrade.jpg"],pelican:["pelican_01_tiled_corridor.jpg","pelican_03_hiding_storage.jpg","pelican_04_doorway_watcher.jpg","pelican_05_hiding_office.jpg"]};
 const T={
 en:{navGames:"Games",navContact:"Contact",tagline:"We make games that are chaotically fun.",ctaGames:"See our games",ctaContact:"Contact us",gamesTitle:"Our Games",
  baekTitle:"GREAT KOREAN GRANMA: FLY, BAEK SUK-HEE!",baekDesc:"Grandma Baek Suk-hee rolls into the subway station in her wheelchair and blasts through swarms of enemies. Pick your weapons, stack upgrades and hold the line.",
