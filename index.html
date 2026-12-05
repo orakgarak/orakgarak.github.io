@@ -55,7 +55,8 @@ nav a:hover{color:var(--pink)}
 .hero p{font-size:24px;font-weight:700;color:#efe6fa;margin:34px auto 34px}
 .btn{display:inline-block;padding:15px 30px;border-radius:14px;font-weight:900;text-decoration:none;transition:transform .15s}
 .btn-main{background:var(--yellow);color:#1a1200;box-shadow:0 6px 0 #b8901a}
-.btn-ghost{border:2px solid var(--text);margin-left:12px}
+.btn-ghost{border:2px solid var(--text)}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 12px}
 .btn:hover{transform:translateY(-3px)}
 
 section{padding:110px 0}
@@ -108,7 +109,7 @@ footer .row a:hover{color:var(--pink)}
   .hero{min-height:min(100vh,620px)}
   .hero p{font-size:19px}
 }
-@media (max-width:560px){ header .brand img{height:30px} nav{gap:12px} nav .yt span{display:none} .btn-ghost{margin-left:8px} .btn{padding:13px 20px} }
+@media (max-width:560px){ header .brand img{height:30px} nav{gap:12px} nav .yt span{display:none} .btn{padding:13px 20px} }
 </style>
 </head>
 <body>
@@ -131,7 +132,7 @@ footer .row a:hover{color:var(--pink)}
   <div class="wrap">
     <img class="studio" src="img/studio-logo.png" alt="ORAKGARAK Games">
     <p data-i="tagline"></p>
-    <a class="btn btn-main" href="#games" data-i="ctaGames"></a><a class="btn btn-ghost" href="#contact" data-i="ctaContact"></a>
+    <div class="cta"><a class="btn btn-main" href="#games" data-i="ctaGames"></a><a class="btn btn-ghost" href="#contact" data-i="ctaContact"></a></div>
   </div>
 </section>
 
