@@ -42,8 +42,9 @@ header .brand img{height:40px;width:auto}
 nav{display:flex;align-items:center;gap:22px}
 nav a{text-decoration:none;font-weight:700;font-size:15px;color:var(--muted);transition:color .2s}
 nav a:hover{color:var(--pink)}
-.yt{display:inline-flex;align-items:center;gap:6px}
-.yt svg{width:20px;height:20px;fill:#ff0033}
+.sns{display:inline-flex;align-items:center;justify-content:center}
+.sns svg{width:20px;height:20px;flex:none;transition:transform .15s}
+.sns:hover svg{transform:scale(1.15)}
 .lang{position:relative}
 .lang select{appearance:none;background:#241d30;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:7px 30px 7px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .lang::after{content:"";position:absolute;right:12px;top:50%;margin-top:-2px;border:5px solid transparent;border-top-color:var(--muted);border-bottom:0;pointer-events:none}
@@ -95,12 +96,16 @@ h2{font-size:clamp(34px,5vw,54px);margin:8px 0 40px;line-height:1.15}
 .contact .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .contact .btn{background:#fff;color:var(--pink);box-shadow:0 6px 0 #b0005a}
 .contact .btn.dark{background:#1a1222;color:#fff;box-shadow:0 6px 0 #000}
+.contact .btn.sns{display:inline-flex;width:56px;height:56px;padding:0}
+.contact .btn.sns svg{width:28px;height:28px}
 
 footer{padding:60px 0 50px;color:var(--muted);font-size:14px;text-align:center}
 footer img{height:48px;width:auto;margin:0 auto 16px}
 footer .row{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
 footer .row a{text-decoration:none}
 footer .row a:hover{color:var(--pink)}
+footer .row .sns svg{width:22px;height:22px}
+footer .icons{display:flex;gap:20px}
 
 @media (max-width:900px){
   nav .hide-sm{display:none}
@@ -110,10 +115,21 @@ footer .row a:hover{color:var(--pink)}
   .hero{min-height:min(100vh,620px)}
   .hero p{font-size:19px}
 }
-@media (max-width:560px){ header .brand img{height:30px} nav{gap:12px} nav .yt span{display:none} .btn{padding:13px 20px} }
+@media (max-width:560px){ header .brand img{height:30px} nav{gap:6px} nav .sns{width:24px;height:24px} .btn{padding:13px 20px} .contact .btns{gap:12px} .contact .btn.sns{width:52px;height:52px} }
+@media (max-width:400px){ header .wrap{padding:0 16px;gap:8px} }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".3" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient>
+    <path id="ttNote" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+  </defs>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path fill="#ff0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.6" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/><circle cx="17.5" cy="6.5" r="1.4" fill="#d62976"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><use href="#ttNote" fill="#25f4ee" transform="translate(-.7 -.5)"/><use href="#ttNote" fill="#fe2c55" transform="translate(.7 .5)"/><use href="#ttNote" fill="#fff"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="#fff" transform="translate(1.56 1.56) scale(.87)" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
+</svg>
 
 <header>
   <div class="wrap">
@@ -121,7 +137,10 @@ footer .row a:hover{color:var(--pink)}
     <nav>
       <a class="hide-sm" href="#games" data-i="navGames"></a>
       <a class="hide-sm" href="#contact" data-i="navContact"></a>
-      <a class="yt" href="https://www.youtube.com/@OrakGarakGames" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg><span>YouTube</span></a>
+      <a class="sns" href="https://www.youtube.com/@OrakGarakGames" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-yt"/></svg></a>
+      <a class="sns" href="https://www.instagram.com/orakgarakgames/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ig"/></svg></a>
+      <a class="sns" href="https://www.tiktok.com/@orakgarak.games" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tt"/></svg></a>
+      <a class="sns" href="https://x.com/ORAKGARAKGames" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></a>
       <label class="lang"><select id="lang" aria-label="Language">
         <option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="es">Español</option><option value="zh">简体中文</option>
       </select></label>
@@ -181,7 +200,10 @@ footer .row a:hover{color:var(--pink)}
   <p data-i="contactDesc"></p>
   <div class="btns">
     <a class="btn" href="mailto:contact@orakgarakgames.com">contact@orakgarakgames.com</a>
-    <a class="btn dark" href="https://www.youtube.com/@OrakGarakGames" target="_blank" rel="noopener">YouTube @OrakGarakGames</a>
+    <a class="btn dark sns" href="https://www.youtube.com/@OrakGarakGames" target="_blank" rel="noopener" aria-label="YouTube @OrakGarakGames" title="YouTube @OrakGarakGames"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-yt"/></svg></a>
+    <a class="btn dark sns" href="https://www.instagram.com/orakgarakgames/" target="_blank" rel="noopener" aria-label="Instagram @orakgarakgames" title="Instagram @orakgarakgames"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ig"/></svg></a>
+    <a class="btn dark sns" href="https://www.tiktok.com/@orakgarak.games" target="_blank" rel="noopener" aria-label="TikTok @orakgarak.games" title="TikTok @orakgarak.games"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tt"/></svg></a>
+    <a class="btn dark sns" href="https://x.com/ORAKGARAKGames" target="_blank" rel="noopener" aria-label="X @ORAKGARAKGames" title="X @ORAKGARAKGames"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></a>
   </div>
 </div>
 
@@ -189,7 +211,12 @@ footer .row a:hover{color:var(--pink)}
   <img src="img/studio-logo.png" alt="ORAKGARAK Games">
   <div class="row">
     <a href="mailto:contact@orakgarakgames.com">contact@orakgarakgames.com</a>
-    <a href="https://www.youtube.com/@OrakGarakGames" target="_blank" rel="noopener">YouTube</a>
+    <span class="icons">
+      <a class="sns" href="https://www.youtube.com/@OrakGarakGames" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-yt"/></svg></a>
+      <a class="sns" href="https://www.instagram.com/orakgarakgames/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ig"/></svg></a>
+      <a class="sns" href="https://www.tiktok.com/@orakgarak.games" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tt"/></svg></a>
+      <a class="sns" href="https://x.com/ORAKGARAKGames" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></a>
+    </span>
   </div>
   <div>&copy; 2026 ORAKGARAK Games</div>
 </footer>
