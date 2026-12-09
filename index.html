@@ -63,6 +63,10 @@ nav a:hover{color:var(--pink)}
 section{padding:110px 0}
 .kicker{color:var(--pink);font-weight:900;letter-spacing:3px;font-size:13px}
 h2{font-size:clamp(34px,5vw,54px);margin:8px 0 40px;line-height:1.15}
+#games .games-heading{text-align:center}
+#games .games-heading .kicker{font-size:clamp(18px,2.5vw,26px)}
+#games .games-heading h2{font-size:clamp(42px,7vw,80px);margin:10px 0 24px}
+#games .games-heading::after{content:"";display:block;height:1px;background:var(--line);margin-bottom:clamp(40px,6vw,72px)}
 
 .game{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;margin-bottom:56px}
 .game>*{min-width:0}
@@ -160,8 +164,10 @@ footer .icons{display:flex;gap:20px}
 
 <section id="games">
   <div class="wrap">
-    <div class="kicker">GAMES</div>
-    <h2 class="display" data-i="gamesTitle"></h2>
+    <div class="games-heading">
+      <div class="kicker">GAMES</div>
+      <h2 class="display" data-i="gamesTitle"></h2>
+    </div>
 
     <div class="game pelican">
       <div class="info">
