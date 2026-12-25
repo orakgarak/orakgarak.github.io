@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>스튜디오 소개 | ORAKGARAK Games</title>
+  <meta name="description" content="켜자마자 재밌는 게임을 만드는 1인 스튜디오, 오락가락 게임즈입니다.">
+  <meta property="og:image" content="https://orakgarakgames.com/img/og-image.jpg">
+  <meta name="theme-color" content="#090909">
+  <link rel="icon" href="img/favicon-32.png">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="toy.js"></script>
+  <script defer src="about.js"></script>
+  <script defer src="site.js" blocking="render"></script>
+</head>
+<body>
+<main>
+<section class="intro" data-toy>
+  <p class="label" data-i="aboutTitle">오락가락 게임즈 소개</p>
+  <div class="wordmark">
+    <h1 class="letters" aria-label="오락가락 게임즈" data-label="studio">
+      <span class="letter"><img src="img/letter-o.svg" width="846" height="864" alt=""></span>
+      <span class="letter joy"><img src="img/letter-rak.svg" width="859" height="864" alt=""><img class="hanja" src="img/letter-joy.svg" alt=""></span>
+      <span class="letter"><img src="img/letter-ga.svg" width="864" height="864" alt=""></span>
+      <span class="letter joy"><img src="img/letter-rak.svg" width="859" height="864" alt=""><img class="hanja" src="img/letter-joy.svg" alt=""></span>
+    </h1>
+    <span class="sup" aria-hidden="true">오<img src="img/letter-joy.svg" alt=""> + 가<img src="img/letter-joy.svg" alt=""></span>
+  </div>
+  <p class="lead" data-i="aboutLead">오락가락 게임즈는 혼자서 게임을 만드는 1인&nbsp;스튜디오입니다. 켜자마자 손이 먼저 움직이고, 설명을 다&nbsp;읽기도 전에 웃음이 나는 게임을 만듭니다.</p>
+</section>
+<section class="rally">
+  <h2 data-i="joySay">락은 즐거울 락&NoBreak;(樂)입니다.</h2>
+  <p data-i="joyNote">오락가락에는 락이 두 번 나옵니다. 하나는 제가 만드는 즐거움, 하나는 여러분이 하는 즐거움입니다.</p>
+  <div class="court">
+    <div class="end"><img src="img/letter-joy.svg" alt=""><span data-i="joyMake">만드는 즐거움</span></div>
+    <div class="end"><img src="img/letter-joy.svg" alt=""><span data-i="joyPlay">하는 즐거움</span></div>
+    <button class="ball" type="button" aria-label="공 세게 치기" data-label="joyHit"></button>
+  </div>
+  <p class="score"><span data-i="joyBefore">즐거움이 </span><b>0</b><span data-i="joyAfter">번 오갔습니다.</span></p>
+</section>
+<section class="start">
+  <h2 data-i="startSay">설명은 나중에 하겠습니다.<br>일단 눌러 보세요.</h2>
+  <button class="big" type="button" data-i="start">시작</button>
+  <p role="status"></p>
+</section>
+<a class="next" href="games.html"><small data-i="studio">오락가락 게임즈</small><span class="big" data-i="ctaGames">게임 보러 가기</span></a>
+</main>
+</body>
+</html>

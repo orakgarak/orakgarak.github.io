@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ORAKGARAK Games</title>
-<meta name="description" content="Fruiten / GREAT KOREAN GRANMA: FLY, BAEK SUK-HEE!">
+<meta name="description" content="정신없이 재밌는 게임을 만듭니다. 오락가락 게임즈의 게임과 스튜디오를 만나 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ORAKGARAK Games">
 <meta property="og:title" content="ORAKGARAK Games">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orakgarakgames.com/img/og-image.jpg">
-<meta name="theme-color" content="#ff1f8f">
+<meta name="theme-color" content="#090909">
 <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=3">
 <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png?v=3">
@@ -22,263 +22,70 @@
 <link rel="apple-touch-icon" href="img/favicon-180.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0d0b14;--panel:#17131f;--line:#2a2335;--pink:#ff1f8f;--yellow:#ffcf3a;--text:#f3eefa;--muted:#a69cb5}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans KR","Noto Sans JP","Noto Sans SC",system-ui,sans-serif;line-height:1.65}
-:lang(ja) body,body:lang(ja){font-family:"Noto Sans JP","Noto Sans KR",system-ui,sans-serif}
-:lang(zh) body,body:lang(zh){font-family:"Noto Sans SC","Noto Sans KR",system-ui,sans-serif}
-a{color:inherit}
-img{max-width:100%;display:block}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-.display{font-family:"Black Han Sans","Noto Sans JP","Noto Sans SC",sans-serif;font-weight:400;letter-spacing:.5px}
-html:lang(ja) .display,html:lang(zh) .display{font-family:inherit;font-weight:900}
-
-header{position:fixed;inset:0 0 auto 0;z-index:20;background:rgba(13,11,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-header .brand img{height:40px;width:auto}
-nav{display:flex;align-items:center;gap:22px}
-nav a{text-decoration:none;font-weight:700;font-size:15px;color:var(--muted);transition:color .2s}
-nav a:hover{color:var(--pink)}
-.sns{display:inline-flex;align-items:center;justify-content:center}
-.sns svg{width:20px;height:20px;flex:none;transition:transform .15s}
-.sns:hover svg{transform:scale(1.15)}
-.lang{position:relative}
-.lang select{appearance:none;background:#241d30;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:7px 30px 7px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.lang::after{content:"";position:absolute;right:12px;top:50%;margin-top:-2px;border:5px solid transparent;border-top-color:var(--muted);border-bottom:0;pointer-events:none}
-
-.hero{position:relative;min-height:min(100vh,820px);display:flex;align-items:center;text-align:center;padding:120px 0 80px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(255,31,143,.28),rgba(13,11,20,0) 60%),radial-gradient(circle,rgba(255,255,255,.06) 1.5px,transparent 1.6px) 0 0/26px 26px,var(--bg)}
-.hero .wrap{position:relative;width:100%}
-.hero .studio{width:min(880px,92%);margin:0 auto;filter:drop-shadow(0 18px 40px rgba(0,0,0,.6));animation:bob 4s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
-.hero p{font-size:24px;font-weight:700;color:#efe6fa;margin:34px auto 34px}
-.btn{display:inline-block;padding:15px 30px;border-radius:14px;font-weight:900;text-decoration:none;transition:transform .15s}
-.btn-main{background:var(--yellow);color:#1a1200;box-shadow:0 6px 0 #b8901a}
-.btn-ghost{border:2px solid var(--text)}
-.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 12px}
-.btn:hover{transform:translateY(-3px)}
-
-section{padding:110px 0}
-.kicker{color:var(--pink);font-weight:900;letter-spacing:3px;font-size:13px}
-h2{font-size:clamp(34px,5vw,54px);margin:8px 0 40px;line-height:1.15}
-#games .games-heading{text-align:center}
-#games .games-heading .kicker{font-size:clamp(18px,2.5vw,26px)}
-#games .games-heading h2{font-size:clamp(42px,7vw,80px);margin:10px 0 24px}
-#games .games-heading::after{content:"";display:block;height:1px;background:var(--line);margin-bottom:clamp(40px,6vw,72px)}
-
-.game{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;margin-bottom:56px}
-.game>*{min-width:0}
-.game.flip .info{order:2}
-.game .art{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/9;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.55),8px 8px 0 var(--pink)}
-.game .art>img{width:100%;height:100%;object-fit:cover}
-.game.fruiten .art{box-shadow:0 20px 60px rgba(0,0,0,.55),8px 8px 0 var(--yellow);aspect-ratio:13/6}
-.shots[data-game="fruiten"] img{aspect-ratio:13/6}
-.game.pelican .art{box-shadow:0 20px 60px rgba(0,0,0,.55),8px 8px 0 #8f1010}
-.game.pelican .tag.hot{background:#8f1010}
-.game .logo{max-width:min(440px,100%);margin-bottom:18px}
-.game h3{margin:0;font-size:26px;line-height:1.25}
-.game p{color:#d8cde8;font-size:17px;margin:0 0 20px}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tag{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:#241d30;color:#d8cde8}
-.tag.hot{background:var(--pink);color:#fff}
-.game .links{margin-top:18px;font-size:14px}
-.game .links a{color:var(--muted)}
-.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-24px 0 96px}
-.shots:has(+.game){--game-gap:clamp(324px,36vw,432px);position:relative;margin-bottom:var(--game-gap)}
-.shots:has(+.game)::after{content:"";position:absolute;inset:calc(100% + var(--game-gap) / 2) 0 auto;height:1px;background:var(--line)}
-.shots img{border-radius:12px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;width:100%;cursor:zoom-in;transition:transform .2s}
-.shots img:hover{transform:scale(1.04)}
-.shots:empty{display:none}
-
-.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:24px}
-.lightbox.on{display:flex}
-.lightbox img{max-height:92vh;border-radius:12px}
-
-.contact{text-align:center;background:var(--pink);color:#fff;border-radius:28px;padding:64px 24px;margin:0 24px}
-.contact h2{margin-bottom:12px}
-.contact p{margin:0 0 28px;font-size:17px}
-.contact .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.contact .btn{background:#fff;color:var(--pink);box-shadow:0 6px 0 #b0005a}
-.contact .btn.dark{background:#1a1222;color:#fff;box-shadow:0 6px 0 #000}
-.contact .btn.sns{display:inline-flex;width:56px;height:56px;padding:0}
-.contact .btn.sns svg{width:28px;height:28px}
-
-footer{padding:60px 0 50px;color:var(--muted);font-size:14px;text-align:center}
-footer img{height:48px;width:auto;margin:0 auto 16px}
-footer .row{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
-footer .row a{text-decoration:none}
-footer .row a:hover{color:var(--pink)}
-footer .row .sns svg{width:22px;height:22px}
-footer .icons{display:flex;gap:20px}
-
-@media (max-width:900px){
-  nav .hide-sm{display:none}
-  .game,.game.flip{grid-template-columns:1fr}
-  .game.flip .info{order:0}
-  .shots{grid-template-columns:repeat(2,1fr)}
-  .hero{min-height:min(100vh,620px)}
-  .hero p{font-size:19px}
-}
-@media (max-width:560px){ header .brand img{height:30px} nav{gap:6px} nav .sns{width:24px;height:24px} .btn{padding:13px 20px} .contact .btns{gap:12px} .contact .btn.sns{width:52px;height:52px} }
-@media (max-width:400px){ header .wrap{padding:0 16px;gap:8px} }
-</style>
+<link rel="stylesheet" href="site.css">
+<script defer src="toy.js"></script>
+<script defer src="home.js"></script>
+<script defer src="site.js" blocking="render"></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".3" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient>
-    <path id="ttNote" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
-  </defs>
-  <symbol id="i-yt" viewBox="0 0 24 24"><path fill="#ff0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></symbol>
-  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.6" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/><circle cx="17.5" cy="6.5" r="1.4" fill="#d62976"/></symbol>
-  <symbol id="i-tt" viewBox="0 0 24 24"><use href="#ttNote" fill="#25f4ee" transform="translate(-.7 -.5)"/><use href="#ttNote" fill="#fe2c55" transform="translate(.7 .5)"/><use href="#ttNote" fill="#fff"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path fill="#fff" transform="translate(1.56 1.56) scale(.87)" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
-</svg>
-
-<header>
-  <div class="wrap">
-    <a class="brand" href="#top"><img src="img/studio-logo.png" alt="ORAKGARAK Games"></a>
-    <nav>
-      <a class="hide-sm" href="#games" data-i="navGames"></a>
-      <a class="hide-sm" href="#contact" data-i="navContact"></a>
-      <a class="sns" href="https://www.youtube.com/@OrakGarakGames" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-yt"/></svg></a>
-      <a class="sns" href="https://www.instagram.com/orakgarakgames/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ig"/></svg></a>
-      <a class="sns" href="https://www.tiktok.com/@orakgarak.games" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tt"/></svg></a>
-      <a class="sns" href="https://x.com/ORAKGARAKGames" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></a>
-      <label class="lang"><select id="lang" aria-label="Language">
-        <option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="es">Español</option><option value="zh">简体中文</option>
-      </select></label>
-    </nav>
+<main>
+<section class="stage" id="top" data-toy>
+  <h1 class="letters" aria-label="오락가락 게임즈" data-label="studio">
+    <span class="letter"><img src="img/letter-o.svg" width="846" height="864" alt=""></span>
+    <span class="letter joy"><img src="img/letter-rak.svg" width="859" height="864" alt=""><img class="hanja" src="img/letter-joy.svg" alt=""></span>
+    <span class="letter"><img src="img/letter-ga.svg" width="864" height="864" alt=""></span>
+    <span class="letter joy"><img src="img/letter-rak.svg" width="859" height="864" alt=""><img class="hanja" src="img/letter-joy.svg" alt=""></span>
+  </h1>
+  <div class="stage-foot">
+    <p class="lead" data-i="tagline">정신없이 재밌는 게임을 만듭니다.</p>
+    <a class="btn" href="games.html" data-i="ctaGames">게임 보러 가기</a>
+    <button class="hint" type="button" data-i="hint">아무 데나 누르세요. 할머니가 쏩니다.</button>
   </div>
-</header>
-
-<section class="hero" id="top">
-  <div class="wrap">
-    <img class="studio" src="img/studio-logo.png" alt="ORAKGARAK Games">
-    <p data-i="tagline"></p>
-    <div class="cta"><a class="btn btn-main" href="#games" data-i="ctaGames"></a><a class="btn btn-ghost" href="#contact" data-i="ctaContact"></a></div>
-  </div>
+  <img class="granny" src="img/granny.webp" width="1091" height="1305" alt="">
+  <canvas aria-hidden="true"></canvas>
 </section>
-
-<section id="games">
-  <div class="wrap">
-    <div class="games-heading">
-      <div class="kicker">GAMES</div>
-      <h2 class="display" data-i="gamesTitle"></h2>
-    </div>
-
-    <div class="game fruiten flip">
-      <div class="info">
-        <img class="logo" src="img/fruiten-logo.png" alt="Fruiten">
-        <p data-i="fruitenDesc"></p>
-        <div class="tags"><span class="tag hot" data-i="inDev"></span><span class="tag">Android</span><span class="tag">iOS</span><span class="tag" data-i="puzzle"></span></div>
-        <div class="links"><a href="fruiten-privacy.html" data-i="privacy"></a></div>
-      </div>
-      <div class="art"><img src="img/fruiten_android_01_title.jpg?v=cd3d5fd" alt="Fruiten"></div>
-    </div>
-    <div class="shots" data-game="fruiten"></div>
-
-    <div class="game pelican">
-      <div class="info">
-        <img class="logo" src="img/pelican-logo.png" alt="MECCHAKUCHA PELICAN" style="image-rendering:pixelated">
-        <p data-i="pelicanDesc"></p>
-        <div class="tags"><span class="tag hot" data-i="inDev"></span><span class="tag">PC</span><span class="tag" data-i="horror"></span></div>
-      </div>
-      <div class="art"><img src="img/pelican_02_looming_laundry.jpg" alt=""></div>
-    </div>
-    <div class="shots" data-game="pelican"></div>
-
-    <div class="game baek flip">
-      <div class="info">
-        <img class="logo" id="baekLogo" src="img/baek-logo-en.png" alt="">
-        <p data-i="baekDesc"></p>
-        <div class="tags"><span class="tag hot" data-i="inDev"></span><span class="tag">PC</span><span class="tag" data-i="action"></span></div>
-      </div>
-      <div class="art"><img src="img/baek_01_title.jpg" alt=""></div>
-    </div>
-    <div class="shots" data-game="baek"></div>
+<section class="reel">
+  <div class="scene on" data-scene="baek" style="--focus:0%;--focus-m:86%"><img loading="lazy" src="img/baek-station.webp" alt=""></div>
+  <div class="scene" data-scene="race" style="--focus:30%;--focus-m:65%"><img loading="lazy" src="img/race-hero.webp" alt=""></div>
+  <div class="scene" data-scene="pelican" style="--focus:45%"><img loading="lazy" src="img/pelican-dec-0.jpg" alt=""></div>
+  <div class="scene" data-scene="fruiten">
+    <img loading="lazy" src="img/fruiten_android_02_drag.jpg?v=cd3d5fd" alt="">
+    <img class="f" style="--i:1" src="img/fruit-1.png" alt="">
+    <img class="f" style="--i:2" src="img/fruit-2.png" alt="">
+    <img class="f" style="--i:3" src="img/fruit-3.png" alt="">
+    <img class="f" style="--i:4" src="img/fruit-4.png" alt="">
+    <img class="f" style="--i:5" src="img/fruit-5.png" alt="">
+    <img class="f" style="--i:6" src="img/fruit-6.png" alt="">
+    <img class="f" style="--i:7" src="img/fruit-7.png" alt="">
+    <img class="f" style="--i:8" src="img/fruit-8.png" alt="">
+    <img class="f" style="--i:9" src="img/fruit-9.png" alt="">
   </div>
+  <a class="row on" data-scene="baek" href="fly-baek-suk-hee.html">
+    <span class="name big" data-i="baekName">날아라 백숙희</span>
+    <span class="meta"><span><span data-i="action">액션</span> · PC</span><strong data-i="freeDemo">무료 데모</strong></span>
+  </a>
+  <a class="row" data-scene="race" href="run-baek-suk-hee.html">
+    <span class="name big" data-i="runName">달려라 백숙희</span>
+    <span class="meta"><span><span data-i="shootRace">슈팅 레이싱</span> · PC</span></span>
+  </a>
+  <a class="row" data-scene="pelican" href="mecchakucha-pelican.html">
+    <span class="name big" data-i="pelicanTitle">메챠쿠챠 펠리컨</span>
+    <span class="meta"><span><span data-i="horror">공포</span> · PC</span></span>
+  </a>
+  <a class="row" data-scene="fruiten" href="fruiten.html">
+    <span class="name big">Fruiten</span>
+    <span class="meta"><span><span data-i="puzzle">퍼즐</span> · Android / iOS</span></span>
+  </a>
 </section>
-
-<div class="contact" id="contact">
-  <div class="kicker" style="color:#fff">CONTACT</div>
-  <h2 class="display" data-i="contactTitle"></h2>
-  <p data-i="contactDesc"></p>
-  <div class="btns">
-    <a class="btn" href="mailto:contact@orakgarakgames.com">contact@orakgarakgames.com</a>
-    <a class="btn dark sns" href="https://www.youtube.com/@OrakGarakGames" target="_blank" rel="noopener" aria-label="YouTube @OrakGarakGames" title="YouTube @OrakGarakGames"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-yt"/></svg></a>
-    <a class="btn dark sns" href="https://www.instagram.com/orakgarakgames/" target="_blank" rel="noopener" aria-label="Instagram @orakgarakgames" title="Instagram @orakgarakgames"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ig"/></svg></a>
-    <a class="btn dark sns" href="https://www.tiktok.com/@orakgarak.games" target="_blank" rel="noopener" aria-label="TikTok @orakgarak.games" title="TikTok @orakgarak.games"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tt"/></svg></a>
-    <a class="btn dark sns" href="https://x.com/ORAKGARAKGames" target="_blank" rel="noopener" aria-label="X @ORAKGARAKGames" title="X @ORAKGARAKGames"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></a>
-  </div>
-</div>
-
-<footer>
-  <img src="img/studio-logo.png" alt="ORAKGARAK Games">
-  <div class="row">
-    <a href="mailto:contact@orakgarakgames.com">contact@orakgarakgames.com</a>
-    <span class="icons">
-      <a class="sns" href="https://www.youtube.com/@OrakGarakGames" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-yt"/></svg></a>
-      <a class="sns" href="https://www.instagram.com/orakgarakgames/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ig"/></svg></a>
-      <a class="sns" href="https://www.tiktok.com/@orakgarak.games" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tt"/></svg></a>
-      <a class="sns" href="https://x.com/ORAKGARAKGames" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></a>
-    </span>
-  </div>
-  <div>&copy; 2026 ORAKGARAK Games</div>
-</footer>
-
-<div class="lightbox" id="lb"><img alt=""></div>
-
-<script>
-const SHOTS={fruiten:["fruiten_android_02_drag.jpg?v=cd3d5fd","fruiten_android_03_goal_reached.jpg?v=cd3d5fd","fruiten_android_04_market.jpg?v=cd3d5fd","fruiten_android_05_upgrade.jpg?v=cd3d5fd"],baek:["baek_08_workshop.jpg","baek_03_combat_flamethrower.jpg","baek_04_levelup_cards.jpg","baek_05_tank_domain.jpg"],pelican:["pelican_01_tiled_corridor.jpg","pelican_03_hiding_storage.jpg","pelican_04_doorway_watcher.jpg","pelican_05_hiding_office.jpg"]};
-const T={
-en:{navGames:"Games",navContact:"Contact",tagline:"We make games that are chaotically fun.",ctaGames:"See our games",ctaContact:"Contact us",gamesTitle:"Our Games",
- baekTitle:"GREAT KOREAN GRANMA: FLY, BAEK SUK-HEE!",baekDesc:"Grandma Baek Suk-hee rolls into the subway station in her wheelchair and blasts through swarms of enemies. Pick your weapons, stack upgrades and hold the line.",
- fruitenDesc:"A puzzle game where you group fruits that add up to 10 and sell them.",
- pelicanDesc:"Survive the man-eating pelican.",horror:"Horror",
- inDev:"In development",action:"Action",puzzle:"Puzzle",privacy:"Privacy Policy",contactTitle:"Get in touch",contactDesc:"Questions, bug reports or business inquiries? Send us an email."},
-ko:{navGames:"게임",navContact:"문의",tagline:"정신없이 재밌는 게임을 만듭니다.",ctaGames:"게임 보러 가기",ctaContact:"문의하기",gamesTitle:"우리가 만드는 게임",
- baekTitle:"날아라 백숙희",baekDesc:"휠체어를 탄 할머니 백숙희가 지하철역에 몰려드는 적들을 쓸어버립니다. 무기를 고르고 업그레이드를 쌓아 끝까지 버티세요.",
- fruitenDesc:"합이 10이 되도록 과일을 묶어 파는 퍼즐 게임입니다.",
- pelicanDesc:"사람을 잡아먹는 펠리컨으로부터 살아남아라.",horror:"공포",
- inDev:"개발 중",action:"액션",puzzle:"퍼즐",privacy:"개인정보처리방침",contactTitle:"문의하기",contactDesc:"게임 문의, 버그 제보, 사업 제안은 메일로 보내 주세요."},
-ja:{navGames:"ゲーム",navContact:"お問い合わせ",tagline:"目が回るほど面白いゲームを作っています。",ctaGames:"ゲームを見る",ctaContact:"お問い合わせ",gamesTitle:"ゲーム紹介",
- baekTitle:"それいけ！ペク・スクヒ",baekDesc:"車椅子のおばあちゃん、ペク・スクヒが地下鉄の駅に押し寄せる敵をなぎ倒します。武器を選び、アップグレードを重ねて最後まで生き残りましょう。",
- fruitenDesc:"合計が10になるように果物をまとめて売るパズルゲームです。",
- pelicanDesc:"人を喰らうペリカンから生き延びろ。",horror:"ホラー",
- inDev:"開発中",action:"アクション",puzzle:"パズル",privacy:"プライバシーポリシー",contactTitle:"お問い合わせ",contactDesc:"ゲームに関するご質問、不具合のご報告、お仕事のご相談はメールでどうぞ。"},
-es:{navGames:"Juegos",navContact:"Contacto",tagline:"Hacemos juegos locamente divertidos.",ctaGames:"Ver juegos",ctaContact:"Contáctanos",gamesTitle:"Nuestros juegos",
- baekTitle:"LA GRAN ABUELA COREANA: ¡VUELA, BAEK SUK-HEE!",baekDesc:"La abuela Baek Suk-hee entra en la estación de metro en su silla de ruedas y arrasa con hordas de enemigos. Elige tus armas, acumula mejoras y resiste hasta el final.",
- fruitenDesc:"Un juego de puzles en el que agrupas frutas que suman 10 y las vendes.",
- pelicanDesc:"Sobrevive al pelícano devorahombres.",horror:"Terror",
- inDev:"En desarrollo",action:"Acción",puzzle:"Puzle",privacy:"Política de privacidad",contactTitle:"Contacto",contactDesc:"¿Preguntas, errores o propuestas comerciales? Escríbenos por correo."},
-zh:{navGames:"游戏",navContact:"联系我们",tagline:"我们制作疯狂好玩的游戏。",ctaGames:"查看游戏",ctaContact:"联系我们",gamesTitle:"我们的游戏",
- baekTitle:"飞吧！白淑姬",baekDesc:"坐着轮椅的白淑姬奶奶冲进地铁站，扫荡蜂拥而来的敌人。挑选武器、叠加升级，坚持到最后。",
- fruitenDesc:"把加起来等于10的水果组合在一起卖掉的益智游戏。",
- pelicanDesc:"从吃人的鹈鹕手中活下来。",horror:"恐怖",
- inDev:"开发中",action:"动作",puzzle:"益智",privacy:"隐私政策",contactTitle:"联系我们",contactDesc:"游戏咨询、错误反馈或商务合作，请发送邮件给我们。"}
-};
-const sel=document.getElementById('lang');
-function apply(l){
-  const t=T[l];document.documentElement.lang=l;
-  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[e.dataset.i]);
-  const logo=document.getElementById('baekLogo');logo.src='img/baek-logo-'+l+'.png';logo.alt=t.baekTitle;
-  sel.value=l;try{localStorage.setItem('lang',l)}catch(e){}
-  const u=new URL(location);u.searchParams.set('lang',l);history.replaceState(null,'',u);
-}
-function pick(){
-  const q=new URLSearchParams(location.search).get('lang');if(T[q])return q;
-  try{const s=localStorage.getItem('lang');if(T[s])return s}catch(e){}
-  for(const n of navigator.languages||[navigator.language]){const k=(n||'').slice(0,2).toLowerCase();if(T[k])return k}
-  return 'en';
-}
-sel.onchange=()=>apply(sel.value);
-document.querySelectorAll('.shots').forEach(box=>SHOTS[box.dataset.game].forEach(f=>{const i=new Image();i.src='img/'+f;i.loading='lazy';i.alt='';box.appendChild(i)}));
-const lb=document.getElementById('lb');
-document.addEventListener('click',e=>{if(e.target.closest('.shots')&&e.target.tagName==='IMG'){lb.firstElementChild.src=e.target.src;lb.classList.add('on')}else if(e.target.closest('#lb'))lb.classList.remove('on')});
-apply(pick());
-</script>
+<a class="drift" href="about.html">
+  <span class="track big" lang="ko" aria-hidden="true">
+    <span>오<img src="img/letter-joy.svg" alt="">가<img src="img/letter-joy.svg" alt=""></span>
+    <span>오<img src="img/letter-joy.svg" alt="">가<img src="img/letter-joy.svg" alt=""></span>
+    <span>오<img src="img/letter-joy.svg" alt="">가<img src="img/letter-joy.svg" alt=""></span>
+    <span>오<img src="img/letter-joy.svg" alt="">가<img src="img/letter-joy.svg" alt=""></span>
+  </span>
+  <span class="drift-label" data-i="navAbout">스튜디오 소개</span>
+</a>
+</main>
 </body>
 </html>
