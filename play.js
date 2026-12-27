@@ -30,25 +30,6 @@ if (rank) {
   }
 }
 
-const torch = document.querySelector('.torch');
-if (torch && !quiet) {
-  const lit = torch.querySelector('.lit');
-  let x = 64, y = 40, goal = null;
-  torch.addEventListener('pointermove', e => {
-    const box = lit.getBoundingClientRect();
-    goal = [(e.clientX - box.left) / box.width * 100, (e.clientY - box.top) / box.height * 100];
-  });
-  torch.addEventListener('pointerleave', () => goal = null);
-  requestAnimationFrame(function sweep(ms) {
-    const [gx, gy] = goal || [58 + Math.sin(ms / 1500) * 22, 40 + Math.sin(ms / 940) * 15];
-    x += (gx - x) * .11;
-    y += (gy - y) * .11;
-    lit.style.setProperty('--x', `${x.toFixed(2)}%`);
-    lit.style.setProperty('--y', `${y.toFixed(2)}%`);
-    requestAnimationFrame(sweep);
-  });
-}
-
 const ten = document.querySelector('.ten');
 if (ten) {
   const result = ten.querySelector('output'), fruits = [...ten.querySelectorAll('button')];
