@@ -17,6 +17,7 @@
   const swell = t => Math.min(1, t * 6) * (1 - t ** 3), burst = t => .7 + .5 * t, stay = t => Math.min(1, (1 - t) * 5);
   const granny = stage.querySelector('.granny');
   const intro = stage.classList.contains('stage');
+  const column = intro && stage.querySelector('.stage-inner');
   const canvas = stage.querySelector('canvas');
   const paint = canvas && canvas.getContext('2d');
   const art = granny && Object.assign(new Image(), {src: 'img/fx.webp'});
@@ -84,7 +85,7 @@
       const css = getComputedStyle(stage);
       me.w = granny.offsetWidth;
       me.h = granny.offsetHeight;
-      home = [W * css.getPropertyValue('--hx'), H * css.getPropertyValue('--hy')];
+      home = [(column ? column.offsetLeft : 0) + (column ? column.offsetWidth : W) * css.getPropertyValue('--hx'), H * css.getPropertyValue('--hy')];
       [me.x, me.y] = home;
       me.flip = home[0] > W / 2;
       moveGranny(0);
@@ -229,19 +230,28 @@
     }
     me.r += (lean - me.r) * (1 - Math.exp(-dt * 13));
     me.kick *= Math.exp(-dt * 16);
-    me.vx += ((home[0] - me.x) * 1.7 - me.vx * 1.15) * dt;
+    const spring = intro && held && aim ? 0 : 1.7;
+    me.vx += ((home[0] - me.x) * spring - me.vx * 1.15) * dt;
     const lift = intro ? Math.sin(clock * 1.7) * me.h * .018 : 0;
-    me.vy += ((home[1] + lift - me.y) * 1.7 - me.vy * 1.15) * dt;
+    me.vy += ((home[1] + lift - me.y) * spring - me.vy * 1.15) * dt;
     me.x += me.vx * dt;
     me.y += me.vy * dt;
-    const left = me.w * .36, top = me.h * .4, low = H - me.h * .47;
-    if (me.x < left || me.x > W - left) {
-      me.x = Math.max(left, Math.min(W - left, me.x));
-      me.vx *= -.62;
+    let left = me.w * .36, right = W - left, top = me.h * .4, low = H - me.h * .47;
+    if (intro) {
+      const [cx, cy] = spot([.5, .5]), c = Math.abs(Math.cos(turn())), s = Math.abs(Math.sin(turn()));
+      const halfW = (me.w * c + me.h * s) / 2, halfH = (me.w * s + me.h * c) / 2;
+      left = me.x - cx + halfW;
+      right = W + me.x - cx - halfW;
+      top = me.y - cy + halfH;
+      low = H + me.y - cy - halfH;
+    }
+    if (me.x < left || me.x > right) {
+      if (!intro || (me.x < left ? me.vx < 0 : me.vx > 0)) me.vx *= -.62;
+      me.x = Math.max(left, Math.min(right, me.x));
     }
     if (me.y < top || me.y > low) {
+      if (!intro || (me.y < top ? me.vy < 0 : me.vy > 0)) me.vy *= -.62;
       me.y = Math.max(top, Math.min(low, me.y));
-      me.vy *= -.62;
     }
     granny.style.transform = `translate(${(me.x - SEAT[0] * me.w).toFixed(1)}px,${(me.y - SEAT[1] * me.h).toFixed(1)}px) rotate(${turn().toFixed(4)}rad) scaleX(${me.flip ? -1 : 1})`;
     granny.style.filter = flame && flame.age < .045 ? 'brightness(1.28)' : '';
@@ -452,7 +462,9 @@
     shoot([l.cx, l.cy]);
   };
 
-  new ResizeObserver(measure).observe(stage);
+  const sizes = new ResizeObserver(measure);
+  sizes.observe(stage);
+  if (column) sizes.observe(column);
   document.addEventListener('site-language', () => {
     if (letters[0].el.isConnected) return;
     letters = gather();

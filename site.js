@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const T={
-en:{menu:"Menu",navHome:"Home",navGames:"Games",navAbout:"About the studio",navContact:"Contact",studio:"ORAKGARAK Games",
+en:{menu:"Menu",navHome:"Home",navGames:"Games",navAbout:"About the studio",navContact:"Contact",studio:"ORAKGARAK Games",preview:"Gameplay preview",
  tagline:"We make games that are chaotically fun.",ctaGames:"See our games",hint:"Press anywhere. Grandma shoots.",gamesTitle:"Our Games",nextGame:"Next game",gameInfo:"About the game",language:"Language",
  baekTitle:"GREAT KOREAN GRANMA: FLY, BAEK SUK-HEE!",baekName:"FLY, BAEK SUK-HEE!",baekDesc:"Things left behind on the subway have turned into angry dokkaebi, the goblins of Korean folklore. Grandma Baek Suk-hee heads out in her wheelchair to teach them a lesson.",
  baekSay:"This|wheelchair|has|no|engine.\nIt|has|a|gun.",baekNote:"Shoot, and the recoil shoves you back. To go forward, shoot behind you.",freeDemo:"Free demo",playDemo:"Play the free demo",
@@ -13,7 +13,7 @@ en:{menu:"Menu",navHome:"Home",navGames:"Games",navAbout:"About the studio",navC
  joyMake:"The joy of making",joyPlay:"The joy of playing",joyHit:"Hit the ball harder",joyBefore:"Joy passed back and forth: ",joyAfter:"",
  startSay:"I'll explain later.\nJust press it.",start:"Start",startDone:"Hey, this is fun!",startTime:"It took {n} seconds to get fun. That's the kind of game I want to make.",
  shootRace:"Shooter racing",action:"Action",puzzle:"Puzzle",inDev:"In development",privacy:"Privacy Policy",contactTitle:"Get in touch",contactDesc:"Questions, bug reports or business inquiries? Send us an email."},
-ko:{menu:"메뉴",navHome:"홈",navGames:"게임",navAbout:"스튜디오 소개",navContact:"문의",studio:"오락가락 게임즈",
+ko:{menu:"메뉴",navHome:"홈",navGames:"게임",navAbout:"스튜디오 소개",navContact:"문의",studio:"오락가락 게임즈",preview:"게임 플레이 미리보기",
  tagline:"정신없이 재밌는 게임을 만듭니다.",ctaGames:"게임 보러 가기",hint:"아무 데나 누르세요. 할머니가 쏩니다.",gamesTitle:"우리가 만드는 게임",nextGame:"다음 게임",gameInfo:"게임 소개",language:"언어",
  baekTitle:"날아라 백숙희",baekName:"날아라 백숙희",baekDesc:"지하철에 버려진 물건들이 성난 도깨비가 됐습니다. 백숙희 할머니가 휠체어를 타고 혼내러 갑니다.",
  baekSay:"휠체어엔|엔진이|없습니다.\n총이|있습니다.",baekNote:"쏘면 밀립니다. 앞으로 가려면 뒤를 쏘세요.",freeDemo:"무료 데모",playDemo:"무료 데모 플레이",
@@ -25,7 +25,7 @@ ko:{menu:"메뉴",navHome:"홈",navGames:"게임",navAbout:"스튜디오 소개"
  joyMake:"만드는 즐거움",joyPlay:"하는 즐거움",joyHit:"공 세게 치기",joyBefore:"즐거움이 ",joyAfter:"번 오갔습니다.",
  startSay:"설명은 나중에 하겠습니다.\n일단 눌러 보세요.",start:"시작",startDone:"어, 재밌다!",startTime:"재밌어지기까지 {n}초 걸렸습니다. 이런 게임을 만들고 싶습니다.",
  shootRace:"슈팅 레이싱",action:"액션",puzzle:"퍼즐",inDev:"개발 중",privacy:"개인정보처리방침",contactTitle:"문의하기",contactDesc:"게임 문의, 버그 제보, 사업 제안은 메일로 보내 주세요."},
-ja:{menu:"メニュー",navHome:"ホーム",navGames:"ゲーム",navAbout:"スタジオ紹介",navContact:"お問い合わせ",studio:"ORAKGARAK Games",
+ja:{menu:"メニュー",navHome:"ホーム",navGames:"ゲーム",navAbout:"スタジオ紹介",navContact:"お問い合わせ",studio:"オラクガラクゲームズ",preview:"プレイ映像のプレビュー",
  tagline:"目が回るほど面白いゲームを作っています。",ctaGames:"ゲームを見る",hint:"どこでも押してください。おばあちゃんが撃ちます。",gamesTitle:"ゲーム紹介",nextGame:"次のゲーム",gameInfo:"ゲーム紹介",language:"言語",
  baekTitle:"それいけ！ペク・スッキ",baekName:"それいけ！ペク・スッキ",baekDesc:"地下鉄に捨てられた物たちが、怒れる韓国の妖怪トッケビになりました。ペク・スッキおばあちゃんが車いすに乗って、こらしめに行きます。",
  baekSay:"車いすに|エンジンは|ありません。\n銃が|あります。",baekNote:"撃つと反動で押されます。前に進みたければ、後ろを撃ちましょう。",freeDemo:"無料デモ",playDemo:"無料デモをプレイ",
@@ -37,7 +37,7 @@ ja:{menu:"メニュー",navHome:"ホーム",navGames:"ゲーム",navAbout:"ス�
  joyMake:"作る楽しさ",joyPlay:"遊ぶ楽しさ",joyHit:"ボールを強く打つ",joyBefore:"楽しさが",joyAfter:"回、行き来しました。",
  startSay:"説明はあとにします。\nまずは押してみてください。",start:"スタート",startDone:"あれ、楽しい！",startTime:"楽しくなるまで{n}秒かかりました。こういうゲームを作りたいと思っています。",
  shootRace:"シューティングレース",action:"アクション",puzzle:"パズル",inDev:"開発中",privacy:"プライバシーポリシー",contactTitle:"お問い合わせ",contactDesc:"ゲームに関するご質問、不具合のご報告、お仕事のご相談はメールでどうぞ。"},
-es:{menu:"Menú",navHome:"Inicio",navGames:"Juegos",navAbout:"El estudio",navContact:"Contacto",studio:"ORAKGARAK Games",
+es:{menu:"Menú",navHome:"Inicio",navGames:"Juegos",navAbout:"El estudio",navContact:"Contacto",studio:"ORAKGARAK Games",preview:"Vista previa del juego",
  tagline:"Hacemos juegos locamente divertidos.",ctaGames:"Ver juegos",hint:"Pulsa donde quieras. La abuela dispara.",gamesTitle:"Nuestros juegos",nextGame:"Siguiente juego",gameInfo:"Sobre el juego",language:"Idioma",
  baekTitle:"LA GRAN ABUELA COREANA: ¡VUELA, BAEK SUK-HEE!",baekName:"¡VUELA, BAEK SUK-HEE!",baekDesc:"Las cosas abandonadas en el metro se han convertido en dokkaebi furiosos, los duendes de Corea. La abuela Baek Suk-hee sale en su silla de ruedas a darles una lección.",
  baekSay:"Esta|silla|no|tiene|motor.\nTiene|un|arma.",baekNote:"Cada disparo te empuja en sentido contrario. Para avanzar, dispara hacia atrás.",freeDemo:"Demo gratis",playDemo:"Jugar la demo gratis",
@@ -49,7 +49,7 @@ es:{menu:"Menú",navHome:"Inicio",navGames:"Juegos",navAbout:"El estudio",navCon
  joyMake:"La alegría de crear",joyPlay:"La alegría de jugar",joyHit:"Golpear la pelota con más fuerza",joyBefore:"Idas y venidas de la alegría: ",joyAfter:"",
  startSay:"Ya lo explicaré luego.\nTú pulsa.",start:"Empezar",startDone:"¡Oye, qué divertido!",startTime:"Ha tardado {n} segundos en ser divertido. Así son los juegos que quiero hacer.",
  shootRace:"Carreras y disparos",action:"Acción",puzzle:"Puzle",inDev:"En desarrollo",privacy:"Política de privacidad",contactTitle:"Contacto",contactDesc:"¿Preguntas, errores o propuestas comerciales? Escríbenos por correo."},
-zh:{menu:"菜单",navHome:"首页",navGames:"游戏",navAbout:"关于工作室",navContact:"联系我们",studio:"ORAKGARAK Games",
+zh:{menu:"菜单",navHome:"首页",navGames:"游戏",navAbout:"关于工作室",navContact:"联系我们",studio:"ORAKGARAK Games",preview:"实机演示",
  tagline:"我们制作疯狂好玩的游戏。",ctaGames:"查看游戏",hint:"随便点哪里，奶奶都会开枪。",gamesTitle:"我们的游戏",nextGame:"下一款游戏",gameInfo:"游戏介绍",language:"语言",
  baekTitle:"飞吧！白淑姬",baekName:"飞吧！白淑姬",baekDesc:"被丢弃在地铁里的东西，变成了愤怒的鬼怪。白淑姬奶奶坐上轮椅，去教训它们。",
  baekSay:"轮椅上|没有|引擎，\n只有|枪。",baekNote:"一开枪就会被推开。想前进，就往后开枪。",freeDemo:"免费试玩",playDemo:"开始免费试玩",
@@ -100,8 +100,8 @@ const TOP=`<svg width="0" height="0" style="position:absolute" aria-hidden="true
       </svg>
     </button>
     <nav id="site-menu" data-label="menu">
-      <a href="games.html" data-i="navGames"></a>
       <a href="about.html" data-i="navAbout"></a>
+      <a href="games.html" data-i="navGames"></a>
       <a href="#contact" data-i="navContact"></a>
     </nav>
   </div>
@@ -140,6 +140,68 @@ watch(matchMedia('(max-width:760px)'),closeMenu);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const syncMotion=()=>document.dispatchEvent(new CustomEvent('site-motion',{detail:!reduced.matches}));
 watch(reduced,syncMotion);
+
+let preview;
+function stopPreview(){
+  if(!preview)return;
+  const {scene,button,image}=preview;
+  preview=null;
+  image.onload=image.onerror=null;
+  image.remove();
+  image.removeAttribute('src');
+  button.setAttribute('aria-pressed','false');
+  scene.classList.remove('on');
+}
+const inView=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(!entry.isIntersecting&&preview?.scene===entry.target)stopPreview();
+});
+document.querySelectorAll('[data-scene]').forEach(scene=>{
+  const media=scene.querySelector('.media')||scene;
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='clip';
+  button.dataset.label='preview';
+  button.setAttribute('aria-pressed','false');
+  media.append(button);
+  inView.observe(scene);
+  function play(){
+    if(reduced.matches||preview?.scene===scene)return;
+    stopPreview();
+    const image=new Image();
+    preview={scene,button,image};
+    button.setAttribute('aria-pressed','true');
+    image.alt='';
+    image.className='preview';
+    image.onload=()=>{
+      media.append(image);
+      scene.classList.add('on');
+    };
+    image.onerror=stopPreview;
+    image.src=`img/${scene.dataset.scene}-play.gif`;
+  }
+  function stop(){if(preview?.scene===scene)stopPreview()}
+  button.onclick=()=>preview?.scene===scene?stop():play();
+  const area=scene.matches('.cover,.panel')?media:scene;
+  let hovered=false;
+  area.addEventListener('pointerenter',e=>{
+    if(e.pointerType==='touch')return;
+    hovered=true;
+    play();
+  });
+  area.addEventListener('pointerleave',e=>{
+    if(e.pointerType==='touch')return;
+    hovered=false;
+    stop();
+  });
+  scene.addEventListener('focusin',e=>{if(e.target.matches('a:focus-visible'))play()});
+  scene.addEventListener('focusout',e=>{if(!scene.contains(e.relatedTarget))stop()});
+  watch(reduced,()=>{
+    if(hovered||scene.querySelector('a:focus-visible'))play();
+  });
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')stopPreview()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPreview()});
+document.addEventListener('site-motion',e=>{if(!e.detail)stopPreview()});
 
 const page=location.pathname.split('/').pop()||'index.html';
 const demo=document.querySelector('[data-run-demo]');

@@ -45,18 +45,18 @@ header{position:sticky;top:0;z-index:30;background:var(--bg)}
 .btn:active{filter:brightness(.94)}
 .privacy{font-size:15px;color:var(--dim)}
 
-.stage{--hx:.88;--hy:.53;padding-block:clamp(24px,3vw,46px)}
+.stage{--hx:.88;--hy:.51;display:flex;align-items:center;min-height:clamp(440px,min(72svh,58vw),760px);padding-block:var(--space);margin-bottom:16px}
 .stage .letters,.stage-foot{width:70%;margin-left:1%}
-.stage-foot{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px 24px;margin-top:clamp(16px,2vw,30px)}
+.stage-foot{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:clamp(24px,2.5vw,40px)}
 .stage-foot p{font-size:clamp(18px,1.6vw,26px);font-weight:700;line-height:1.35;letter-spacing:-.04em;text-wrap:balance}
 .stage-foot .hint{margin:0;flex:none;max-width:43%;text-underline-offset:4px;text-wrap:balance}
-.stage .granny{width:22%}
+.stage .granny{width:min(19%,272px)}
 .poster{position:relative;isolation:isolate;overflow:hidden}
 .subway,.poster::before{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .subway{object-fit:cover;object-position:56% 56%}
 .poster::before{content:"";z-index:-1;background:linear-gradient(90deg,#090909 0%,#090909f0 22%,#090909a8 43%,#0909091a 75%),linear-gradient(0deg,#090909 0%,#09090922 26%,#09090910 62%,#09090945 100%)}
-.bill{display:flex;align-items:center;min-height:clamp(410px,min(45vw,60svh),695px)}
-.bill .copy{width:57%;padding-block:60px}
+.bill{display:flex;align-items:center;min-height:clamp(500px,min(51vw,76svh),800px)}
+.bill .copy{width:45%;padding-block:60px}
 .bill h2{font-size:clamp(54px,5.65vw,86px);font-weight:900;letter-spacing:-.075em;margin-left:-.046em}
 html:not(:lang(ko)) .bill h2{font-size:clamp(39px,4.4vw,72px);letter-spacing:-.04em}
 @media(min-width:761px){
@@ -64,21 +64,30 @@ html:not(:lang(ko)) .bill h2{font-size:clamp(39px,4.4vw,72px);letter-spacing:-.0
 }
 .bill p{margin-top:17px;font-size:clamp(18px,1.65vw,25px);line-height:1.5;letter-spacing:-.04em;color:#e9e7e1}
 .bill .actions{column-gap:28px;margin-top:34px;font-size:17px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);padding-block:clamp(32px,4vw,66px) var(--space)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,3vw,56px);padding-block:clamp(88px,9vw,152px)}
 .pair article{display:flex;flex-direction:column;min-width:0}
 .art{display:block;aspect-ratio:1.9;overflow:hidden;border-radius:var(--radius);width:100%}
 .art img{width:100%;height:100%;object-fit:cover;object-position:60% 33%}
 a.art:hover img,.strip button:hover img{filter:brightness(1.09)}
-.title{margin:21px 0 5px;display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.title{margin:28px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
 .title small{font-size:14px;color:var(--dim)}
+.pop{display:flex;flex:1;min-width:0;max-width:216px;pointer-events:none}
+.pop img{width:calc(100% / 9);image-rendering:pixelated;opacity:0}
 .pair p{color:var(--dim);font-size:clamp(17px,1.35vw,20px);padding-bottom:11px;flex:1}
 .pair .actions{margin-top:0}
 .actions .more[href]+.more{color:var(--dim)}
-.pair .art{position:relative}
-.preview{opacity:0;pointer-events:none}
-.art .preview{position:absolute;inset:0}
-.pop{position:absolute;inset:auto 0 0;display:flex;pointer-events:none}
-.art .pop img{width:calc(100% / 9);height:auto;image-rendering:pixelated;opacity:0}
+.media{position:relative;min-width:0}
+.preview{position:absolute;pointer-events:none;border-radius:var(--radius);animation:reveal .22s ease-out}
+.media .preview{inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:var(--bg)}
+.poster .preview{top:50%;right:max(var(--gutter),50% - 620px);width:min(645px,(100% - 2 * var(--gutter)) * .52);transform:translateY(-50%)}
+.poster.on .subway{opacity:.16}
+.clip{position:absolute;z-index:1;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#090909ce;color:var(--fg);opacity:0;pointer-events:none}
+.clip::before{content:"";border-block:8px solid transparent;border-left:13px solid;margin-left:3px}
+.clip[aria-pressed=true]::before{width:13px;height:13px;border:none;background:currentColor;margin-left:0}
+.clip:focus-visible{opacity:1;pointer-events:auto;outline-offset:-3px}
+@media(any-pointer:coarse){
+  .clip{opacity:1;pointer-events:auto}
+}
 .drift{display:block;overflow:hidden;text-align:center;border-top:1px solid var(--line);padding-block:var(--space)}
 .drift:hover{text-decoration:none}
 .drift:hover .more{text-decoration:underline}
@@ -99,7 +108,7 @@ a.art:hover img,.strip button:hover img{filter:brightness(1.09)}
 .catalog{padding-block:var(--space)}
 .catalog h1{margin-bottom:clamp(36px,4vw,64px)}
 .panel,.cover,.rally{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
-.panel+.panel{border-top:1px solid var(--line);margin-top:calc(var(--space)*.6);padding-top:calc(var(--space)*.6)}
+.panel+.panel{border-top:1px solid var(--line);margin-top:var(--space);padding-top:var(--space)}
 .panel h2{font-size:clamp(28px,3.2vw,48px)}
 .panel p,.cover p,.brief,.rally h2+p{font-size:clamp(17px,1.4vw,21px);line-height:1.55;margin-top:14px}
 .facts{display:block;color:var(--dim);font-size:15px;margin-top:10px}
@@ -183,10 +192,10 @@ footer:not(:target) #contact-note{display:none}
   .next:hover .big{transform:translateX(6px)}
   .panel .art img,.strip img{transition:transform .45s ease-out}
   .panel:is(:hover,:focus-within) .art img,.strip button:is(:hover,:focus-visible) img{transform:scale(1.04)}
-  [data-scene]:is(.on,:focus-within) .preview{animation:glimpse 2.2s ease-in-out}
-  [data-scene="fly"]:is(.on,:focus-within) h2{animation:kick .4s}
-  [data-scene="race"]:is(.on,:focus-within) h2{animation:dash .5s ease-out}
-  [data-scene]:is(.on,:focus-within) .pop img{animation-name:pop;animation-duration:1.2s}
+  .subway{transition:opacity .22s ease-out}
+  .poster.on h2{animation:kick .4s}
+  .pair [data-scene="race"].on h2{animation:dash .5s ease-out}
+  .pair .on .pop img{animation-name:pop;animation-duration:1.2s}
   .race .say{overflow:clip}
   .rank{transform-origin:right top}
   .ten{overflow-x:clip}
@@ -196,7 +205,7 @@ footer:not(:target) #contact-note{display:none}
   .fruits button:focus-visible{outline-offset:-3px;outline-color:var(--hot)}
   .ten output.over{animation:shiver .1s steps(2) 4}
 }
-@keyframes glimpse{0%,100%{opacity:0}18%,77%{opacity:1}}
+@keyframes reveal{from{opacity:0}}
 @keyframes kick{10%,52%{transform:translateX(-.07em) rotate(-.7deg)}36%,90%{transform:none}}
 @keyframes dash{from{transform:translateX(-12px) skewX(-15deg)}}
 @keyframes pop{0%,100%{transform:scale(.5)}35%{transform:translateY(-44%) rotate(-14deg);opacity:1}65%{transform:translateY(-12%) rotate(8deg);opacity:1}}
@@ -209,7 +218,7 @@ footer:not(:target) #contact-note{display:none}
   .bar{grid-template-columns:auto 1fr auto;column-gap:12px}
   #site-menu{justify-content:center;gap:14px}
   .tools{gap:8px}
-  .bill{min-height:clamp(414px,52vw,525px)}
+  .bill{min-height:clamp(440px,57vw,540px)}
   .bill p{font-size:clamp(17px,2vw,20px)}
   .bill .actions,.actions{column-gap:18px}
   .title small{font-size:13px}
@@ -229,26 +238,26 @@ footer:not(:target) #contact-note{display:none}
   #site-menu{position:absolute;inset:100% 0 auto;max-height:calc(100dvh - var(--bar));overflow:auto;align-items:stretch;gap:0;background:var(--bg);padding:6px var(--gutter) 20px;flex-direction:column;border-bottom:1px solid var(--line)}
   .menu-toggle[aria-expanded=false]+#site-menu{display:none}
   #site-menu a{justify-content:flex-start;min-height:52px}
-  .poster{--scene:clamp(170px,min(68vw,28svh),360px)}
-  .bill{min-height:auto;padding-top:calc(var(--scene) - 64px)}
+  .poster{--scene:clamp(204px,68vw,420px)}
+  .bill{min-height:auto;padding-top:var(--scene)}
   .subway{height:var(--scene);object-position:86% 50%}
-  .poster::before{height:var(--scene);background:linear-gradient(0deg,#090909,transparent 56%)}
-  .bill .copy{width:100%;padding:24px 0 0;text-align:center}
+  .poster::before{height:var(--scene);background:linear-gradient(0deg,#090909,transparent 34%)}
+  .bill .copy{width:100%;padding:20px 0 40px;text-align:center}
   .bill h2{font-size:clamp(41px,10.8vw,60px)}
   html:not(:lang(ko)) .bill h2{font-size:clamp(29px,7.5vw,48px)}
-  .bill p{margin-top:10px;font-size:clamp(15px,4.16vw,20px);text-wrap:balance}
-  .bill .actions{justify-content:center;margin-top:21px;font-size:15px}
+  .bill p{margin-top:14px;font-size:clamp(15px,4.16vw,20px);text-wrap:balance}
+  .bill .actions{justify-content:center;margin-top:26px;font-size:15px}
   .actions .btn{padding-inline:18px;min-height:48px;gap:8px}
-  .pair{grid-template-columns:1fr;gap:46px;padding-block:62px}
-  .title{margin-top:17px}
+  .pair{grid-template-columns:1fr;gap:clamp(76px,21vw,116px);padding-block:64px 88px}
+  .title{margin-top:22px}
   .pair p{padding-bottom:8px}
-  .stage{--hx:.84;--hy:.68;padding-block:18px}
+  .stage{--hx:.84;--hy:.64;min-height:clamp(340px,min(57svh,125vw),640px)}
   .stage .letters{width:98%}
-  .stage .granny{width:33%;max-width:190px}
-  .stage-foot{flex-direction:column;align-items:flex-start;justify-content:center;width:60%;min-height:min(35vw,224px)}
+  .stage .granny{width:min(30%,190px)}
+  .stage-foot{flex-direction:column;align-items:flex-start;justify-content:center;width:60%;min-height:min(38vw,224px)}
   .stage-foot p{font-size:clamp(16px,4.6vw,24px)}
   .stage-foot .hint{max-width:100%;font-size:clamp(13px,3.6vw,16px)}
-  .subway.preview{object-position:center}
+  .poster .preview{inset:0;width:100%;height:var(--scene);object-fit:contain;transform:none;border-radius:0;background:var(--bg)}
   .track span{width:76vw;padding-right:8vw}
   .panel,.cover,.rally{grid-template-columns:minmax(0,1fr);gap:20px}
   .catalog h1{margin-bottom:28px}
@@ -290,7 +299,7 @@ footer:not(:target) #contact-note{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   [data-toy],.court{cursor:auto}
-  .hint,.ball,.score,.granny,[data-toy] canvas{display:none}
+  .hint,.ball,.score,.granny,.clip,[data-toy] canvas{display:none}
   .stage .letters{width:84%;margin-inline:auto}
   .stage-foot{width:100%;min-height:0;margin-inline:auto;justify-content:center;align-items:center;text-align:center}
   .track span{padding:0}

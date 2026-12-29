@@ -22,30 +22,31 @@
 <link rel="apple-touch-icon" href="img/favicon-180.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="site.css?v=playful">
-<script defer src="toy.js?v=playful"></script>
-<script defer src="home.js?v=playful"></script>
-<script defer src="site.js?v=playful" blocking="render"></script>
+<link rel="stylesheet" href="site.css?v=scenes">
+<script defer src="toy.js?v=scenes"></script>
+<script defer src="home.js?v=scenes"></script>
+<script defer src="site.js?v=scenes" blocking="render"></script>
 </head>
 <body>
 <main>
-<section class="stage wrap" id="top" data-toy>
-  <h1 class="letters" aria-label="오락가락 게임즈" data-label="studio">
-    <span class="letter"><img src="img/letter-o.svg" width="846" height="864" alt=""></span>
-    <span class="letter joy"><img src="img/letter-rak.svg" width="859" height="864" alt=""><img class="hanja" src="img/letter-joy.svg" alt=""></span>
-    <span class="letter"><img src="img/letter-ga.svg" width="864" height="864" alt=""></span>
-    <span class="letter joy"><img src="img/letter-rak.svg" width="859" height="864" alt=""><img class="hanja" src="img/letter-joy.svg" alt=""></span>
-  </h1>
-  <div class="stage-foot">
-    <p data-i="tagline">정신없이 재밌는 게임을 만듭니다.</p>
-    <button class="hint" type="button" data-i="hint">아무 데나 누르세요. 할머니가 쏩니다.</button>
+<section class="stage" id="top" data-toy>
+  <div class="stage-inner wrap">
+    <h1 class="letters" aria-label="오락가락 게임즈" data-label="studio">
+      <span class="letter"><img src="img/letter-o.svg" width="846" height="864" alt=""></span>
+      <span class="letter joy"><img src="img/letter-rak.svg" width="859" height="864" alt=""><img class="hanja" src="img/letter-joy.svg" alt=""></span>
+      <span class="letter"><img src="img/letter-ga.svg" width="864" height="864" alt=""></span>
+      <span class="letter joy"><img src="img/letter-rak.svg" width="859" height="864" alt=""><img class="hanja" src="img/letter-joy.svg" alt=""></span>
+    </h1>
+    <div class="stage-foot">
+      <p data-i="tagline">정신없이 재밌는 게임을 만듭니다.</p>
+      <button class="hint" type="button" data-i="hint">아무 데나 누르세요. 할머니가 쏩니다.</button>
+    </div>
   </div>
   <img class="granny" src="img/granny.webp" width="1091" height="1305" alt="">
   <canvas aria-hidden="true"></canvas>
 </section>
 <section class="poster" data-scene="fly">
   <img class="subway" src="img/baek-station.webp" fetchpriority="high" alt="">
-  <img class="subway preview" src="img/baek-2.webp" loading="lazy" alt="">
   <div class="bill wrap">
     <div class="copy">
       <h2 data-i="baekName">날아라 백숙희</h2>
@@ -59,10 +60,11 @@
 </section>
 <section class="pair wrap" data-label="navGames">
   <article data-scene="race">
-    <a class="art" href="run-baek-suk-hee.html" data-label="runName">
-      <img src="img/race-hero.webp?v=d679afa798" loading="lazy" alt="">
-      <img class="preview" src="img/race-1.webp" loading="lazy" alt="">
-    </a>
+    <div class="media">
+      <a class="art" href="run-baek-suk-hee.html" data-label="runName">
+        <img src="img/race-hero.webp?v=d679afa798" loading="lazy" alt="">
+      </a>
+    </div>
     <div class="title"><h2 data-i="runName">달려라 백숙희</h2><small data-i="shootRace">슈팅 레이싱</small></div>
     <p data-i="runDesc">총 반동으로 달리는 휠체어 레이싱.</p>
     <div class="actions">
@@ -71,7 +73,9 @@
     </div>
   </article>
   <article data-scene="fruiten">
-    <a class="art" href="fruiten.html"><img data-fruiten-title src="img/fruiten-title-ko.webp" width="1596" height="840" loading="lazy" alt="Fruiten"></a>
+    <div class="media">
+      <a class="art" href="fruiten.html"><img data-fruiten-title src="img/fruiten-title-ko.webp" width="1596" height="840" loading="lazy" alt="Fruiten"></a>
+    </div>
     <div class="title"><h2>Fruiten</h2><small data-i="puzzle">퍼즐</small></div>
     <p data-i="tenSay">딱 10이면 팔립니다.</p>
     <div class="actions">

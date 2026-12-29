@@ -2,7 +2,6 @@ const oldLinks = {'#games': 'games.html', '#studio': 'about.html'};
 if (oldLinks[location.hash]) location.replace(oldLinks[location.hash] + location.search);
 
 {
-  const fruit = document.querySelector('[data-scene="fruiten"] .art');
   const row = document.createElement('span');
   row.className = 'pop';
   for (let i = 1; i <= 9; i++) {
@@ -12,20 +11,7 @@ if (oldLinks[location.hash]) location.replace(oldLinks[location.hash] + location
     image.style.animationDelay = `${i * 45}ms`;
     row.append(image);
   }
-  fruit.append(row);
-
-  const scenes = document.querySelectorAll('[data-scene]');
-  if (matchMedia('(hover: hover)').matches) {
-    scenes.forEach(scene => {
-      scene.addEventListener('pointerenter', () => scene.classList.add('on'));
-      scene.addEventListener('pointerleave', () => scene.classList.remove('on'));
-    });
-  } else {
-    const reveal = new IntersectionObserver(entries => {
-      for (const entry of entries) entry.target.classList.toggle('on', entry.intersectionRatio >= .55);
-    }, {threshold: .55});
-    scenes.forEach(scene => reveal.observe(scene));
-  }
+  document.querySelector('[data-scene="fruiten"] h2').after(row);
 
   const track = document.querySelector('.track');
   for (let i = 1; i < 4; i++) track.append(track.firstElementChild.cloneNode(true));
