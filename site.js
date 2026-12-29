@@ -63,6 +63,13 @@ zh:{menu:"菜单",navHome:"首页",navGames:"游戏",navAbout:"关于工作室",
  shootRace:"射击竞速",action:"动作",puzzle:"益智",inDev:"开发中",privacy:"隐私政策",contactTitle:"联系我们",contactDesc:"游戏咨询、错误反馈或商务合作，请发送邮件给我们。"}
 };
 
+const SOCIAL=`<span class="icons">
+  <a class="sns" href="https://www.youtube.com/@OrakGarakGames" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-yt"/></svg></a>
+  <a class="sns" href="https://www.instagram.com/orakgarakgames/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ig"/></svg></a>
+  <a class="sns" href="https://www.tiktok.com/@orakgarak.games" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tt"/></svg></a>
+  <a class="sns" href="https://x.com/ORAKGARAKGames" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></a>
+</span>`;
+
 const TOP=`<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <path id="ttNote" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
@@ -75,14 +82,17 @@ const TOP=`<svg width="0" height="0" style="position:absolute" aria-hidden="true
 <header>
   <div class="bar wrap">
     <a class="brand" href="index.html" data-label="navHome"><img src="img/studio-logo.png" width="1200" height="381" alt="ORAKGARAK Games"></a>
-    <label class="language">
-      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
-        <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/>
-      </svg>
-      <select id="lang" data-label="language">
-        <option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="es">Español</option><option value="zh">简体中文</option>
-      </select>
-    </label>
+    <div class="tools">
+      ${SOCIAL}
+      <label class="language">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/>
+        </svg>
+        <select id="lang" data-label="language">
+          <option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="es">Español</option><option value="zh">简体中文</option>
+        </select>
+      </label>
+    </div>
     <button type="button" class="menu-toggle" data-label="menu" aria-expanded="false" aria-controls="site-menu">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
         <path class="bars" d="M3 8h18M3 16h18"/>
@@ -99,12 +109,7 @@ const TOP=`<svg width="0" height="0" style="position:absolute" aria-hidden="true
 
 const BOTTOM=`<footer id="contact" class="wrap" tabindex="-1">
     <small>&copy; 2026 ORAKGARAK Games</small>
-    <span class="icons">
-      <a class="sns" href="https://www.youtube.com/@OrakGarakGames" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-yt"/></svg></a>
-      <a class="sns" href="https://www.instagram.com/orakgarakgames/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ig"/></svg></a>
-      <a class="sns" href="https://www.tiktok.com/@orakgarak.games" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tt"/></svg></a>
-      <a class="sns" href="https://x.com/ORAKGARAKGames" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></a>
-    </span>
+    ${SOCIAL}
     <a class="email" href="mailto:contact@orakgarakgames.com" aria-describedby="contact-note">contact@orakgarakgames.com</a>
     <p id="contact-note" data-i="contactDesc"></p>
 </footer>`;
@@ -127,9 +132,14 @@ document.addEventListener('focusin',e=>{
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&expanded()){closeMenu();toggle.focus()}
 });
-const mobile=matchMedia('(max-width:760px)');
-if(mobile.addEventListener)mobile.addEventListener('change',closeMenu);
-else mobile.addListener(closeMenu);
+function watch(query,change){
+  if(query.addEventListener)query.addEventListener('change',change);
+  else query.addListener(change);
+}
+watch(matchMedia('(max-width:760px)'),closeMenu);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const syncMotion=()=>document.dispatchEvent(new CustomEvent('site-motion',{detail:!reduced.matches}));
+watch(reduced,syncMotion);
 
 const page=location.pathname.split('/').pop()||'index.html';
 const demo=document.querySelector('[data-run-demo]');
@@ -190,4 +200,5 @@ function apply(l){
 pref=pick();
 sel.onchange=()=>{pref=sel.value;apply(pref)};
 apply(pref);
+syncMotion();
 })();

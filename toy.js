@@ -1,6 +1,7 @@
 (() => {
   const stage = document.querySelector('[data-toy]');
-  if (!stage || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!stage) return;
+  let active = false;
 
   // Measured on granny.webp: the angle of the gun, then the seat, the end of the barrel and the ejection port.
   const GUN = -0.41, SEAT = [0.4, 0.52], MUZZLE = [0.99, 0.043], PORT = [0.585, 0.155];
@@ -15,6 +16,7 @@
   // Size of a sprite over its life, both 0 to 1: smoke swells and shrinks away, a hit bursts, the rest drops out at the end.
   const swell = t => Math.min(1, t * 6) * (1 - t ** 3), burst = t => .7 + .5 * t, stay = t => Math.min(1, (1 - t) * 5);
   const granny = stage.querySelector('.granny');
+  const intro = stage.classList.contains('stage');
   const canvas = stage.querySelector('canvas');
   const paint = canvas && canvas.getContext('2d');
   const art = granny && Object.assign(new Image(), {src: 'img/fx.webp'});
@@ -68,6 +70,7 @@
   }
 
   function measure() {
+    if (!active) return;
     W = stage.clientWidth;
     H = stage.clientHeight;
     if (!W) return;
@@ -110,7 +113,8 @@
     me.kick = .11;
     const [mx, my] = spot(MUZZLE);
     let dx = target[0] - mx, dy = target[1] - my;
-    if (Math.hypot(dx, dy) < me.w * .45) {
+    const aimed = intro && letters.find(l => solid(l, target[0], target[1]));
+    if (!aimed && Math.hypot(dx, dy) < me.w * .45) {
       dx = target[0] - me.x;
       dy = target[1] - me.y;
     }
@@ -122,7 +126,7 @@
     me.vy -= dy * 175 * power;
     me.heat = Math.min(1, me.heat + .16);
     flame = {art: pick(FX.flame), up: Math.random() < .5 ? -1 : 1, size: me.w * rnd(.72, .92), age: 0};
-    bullets.push({x: mx, y: my, dx, dy, gone: 0});
+    bullets.push({x: mx, y: my, dx, dy, gone: 0, aimed});
     puff(mx + dx * me.w * .16, my + dy * me.w * .16, dx * rnd(130, 270), dy * rnd(130, 270), me.w * rnd(.1, .17), rnd(.35, .6));
     const [px, py] = spot(PORT);
     bits.push({art: FX.shell[0], x: px, y: py, vx: me.vx * .25 - dx * rnd(40, 170) + rnd(-40, 40), vy: -rnd(360, 560), r: rnd(0, 6.3), vr: rnd(-19, 19), size: me.w * .09, shape: stay, age: 0, life: 2.1, drag: 0, fall: 1500, bounce: .42});
@@ -151,11 +155,13 @@
 
   // The letter's own shape, small, so bullets strike the ink and pass through its gaps.
   function outline(l) {
-    const image = l.el.querySelector('img');
-    if (image && !image.complete) return;
+    const image = l.el.querySelector(l.el.classList.contains('on') ? '.hanja' : 'img');
+    if (image && (!image.complete || !image.naturalWidth)) return;
     const w = 96, h = Math.max(1, Math.round(96 * l.h / l.w)), [, g] = board(w, h);
     if (image) {
-      g.drawImage(image, 0, 0, w, h);
+      const scale = Math.min(w / image.naturalWidth, h / image.naturalHeight);
+      const width = image.naturalWidth * scale, height = image.naturalHeight * scale;
+      g.drawImage(image, (w - width) / 2, (h - height) / 2, width, height);
     } else {
       const css = getComputedStyle(l.el), size = parseFloat(css.fontSize) * w / l.w;
       g.font = `${css.fontWeight} ${size}px ${css.fontFamily}`;
@@ -179,7 +185,7 @@
   }
 
   function moveLetters(dt) {
-    letters.forEach(l => {
+    letters.forEach((l, i) => {
       if (!granny && aim) {
         const dx = l.cx + l.x - aim[0], dy = l.cy + l.y - aim[1], d = Math.hypot(dx, dy) || 1, near = 1 - d / (l.w * .85);
         if (near > 0) {
@@ -197,14 +203,18 @@
           l.vr += me.vx / W * dt * 9;
         }
       }
-      l.vx += (-62 * l.x - 6.4 * l.vx) * dt;
+      const sway = intro ? Math.sin(clock * 1.15 + i * Math.PI) * l.h * .012 : 0;
+      l.vx += (-62 * (l.x - sway) - 6.4 * l.vx) * dt;
       l.vy += (-62 * l.y - 6.4 * l.vy) * dt;
       l.vr += (-55 * l.r - 5 * l.vr) * dt;
       l.x += l.vx * dt;
       l.y += l.vy * dt;
       l.r += l.vr * dt;
       l.el.style.transform = `translate(${l.x.toFixed(1)}px,${l.y.toFixed(1)}px) rotate(${l.r.toFixed(4)}rad)`;
-      if (l.joy) l.el.classList.toggle('on', l.until > clock);
+      if (l.joy && l.el.classList.contains('on') !== (l.until > clock)) {
+        l.el.classList.toggle('on', l.until > clock);
+        l.shape = null;
+      }
     });
   }
 
@@ -220,7 +230,8 @@
     me.r += (lean - me.r) * (1 - Math.exp(-dt * 13));
     me.kick *= Math.exp(-dt * 16);
     me.vx += ((home[0] - me.x) * 1.7 - me.vx * 1.15) * dt;
-    me.vy += ((home[1] - me.y) * 1.7 - me.vy * 1.15) * dt;
+    const lift = intro ? Math.sin(clock * 1.7) * me.h * .018 : 0;
+    me.vy += ((home[1] + lift - me.y) * 1.7 - me.vy * 1.15) * dt;
     me.x += me.vx * dt;
     me.y += me.vy * dt;
     const left = me.w * .36, top = me.h * .4, low = H - me.h * .47;
@@ -249,7 +260,7 @@
     const step = 2900 * dt;
     bullets = bullets.filter(b => {
       for (let gone = 0; gone < step; gone += 7) {
-        const struck = letters.find(l => solid(l, b.x, b.y));
+        const struck = letters.find(l => (!b.aimed || b.aimed === l) && solid(l, b.x, b.y));
         if (struck) {
           hit(struck, b);
           return false;
@@ -385,21 +396,46 @@
     frame = visible && !document.hidden ? requestAnimationFrame(tick) : 0;
   }
   function wake() {
-    if (frame || !visible || document.hidden) return;
+    if (!active || frame || !visible || document.hidden) return;
     last = performance.now();
     frame = requestAnimationFrame(tick);
   }
+
+  document.addEventListener('site-motion', e => {
+    active = e.detail;
+    stage.classList.toggle('playing', active);
+    if (active) {
+      measure();
+      wake();
+      return;
+    }
+    cancelAnimationFrame(frame);
+    frame = 0;
+    aim = flame = null;
+    held = false;
+    bullets = [];
+    bits = [];
+    sparks = [];
+    me.vx = me.vy = me.r = me.kick = me.heat = 0;
+    for (const l of letters) {
+      l.el.style.removeProperty('transform');
+      l.el.classList.remove('on');
+    }
+    letters = gather();
+  });
 
   const at = e => {
     const box = stage.getBoundingClientRect();
     return [e.clientX - box.left, e.clientY - box.top];
   };
   stage.addEventListener('pointermove', e => {
+    if (!active) return;
     aim = at(e);
     held = held && e.buttons > 0;
   });
   stage.addEventListener('pointerleave', () => aim = null);
   stage.addEventListener('pointerdown', e => {
+    if (!active) return;
     aim = at(e);
     if (!granny || e.button || e.target.closest('a')) return;
     held = true;
@@ -411,8 +447,8 @@
   for (const type of ['pointerup', 'pointercancel', 'blur']) addEventListener(type, () => held = false);
   const hint = stage.querySelector('.hint');
   if (hint) hint.onclick = e => {
-    if (e.detail) return;
-    const l = letters[Math.floor(Math.random() * letters.length)];
+    if (!active || e.detail) return;
+    const l = pick(letters);
     shoot([l.cx, l.cy]);
   };
 
