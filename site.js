@@ -142,6 +142,21 @@ if(slides.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   new ResizeObserver(queue).observe(document.body);
 }
 const page=location.pathname.split('/').pop()||'index.html';
+const demo=document.querySelector('[data-run-demo]');
+if(demo){
+  const url=location.protocol==='file:'?'http://127.0.0.1:8081/':'https://enhancements-competitions-next-resolve.z1.trycloudflare.com/';
+  const splash=new Image();
+  splash.referrerPolicy='no-referrer';
+  splash.onload=()=>{
+    if(demo.matches('a'))demo.href=url;
+    demo.style.removeProperty('display');
+  };
+  addEventListener('pageshow',()=>{
+    demo.style.display='none';
+    demo.removeAttribute('href');
+    splash.src=url+'index.png?check='+Date.now();
+  });
+}
 menu.querySelectorAll('nav>a[href$=".html"]').forEach(a=>{
   if(a.getAttribute('href')===page)a.setAttribute('aria-current','page');
 });
