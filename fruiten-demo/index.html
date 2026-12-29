@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#100e0c">
+  <title>Fruiten Free | ORAKGARAK Games</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="license" href="LICENSE.txt">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#100e0c;color:#fff3cf;display:grid;grid-template:100% / 100%;place-items:center;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+    canvas{display:block;outline:0;width:100%;height:100%;max-height:75vw;touch-action:none;user-select:none;-webkit-touch-callout:none}
+    #loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:4vh;background:#100e0c}
+    #loading img{width:min(62vw,92vh,510px);image-rendering:pixelated}
+    progress{appearance:none;width:min(50vw,72vh,390px);height:10px;border:0;border-radius:5px;overflow:hidden;background:#50382d;color:#ffcc66}
+    progress::-webkit-progress-bar{background:#50382d}
+    progress::-webkit-progress-value{background:#ffcc66}
+    progress::-moz-progress-bar{background:#ffcc66}
+    #notice{margin:0 8vw;text-align:center;font:600 1rem/1.5 system-ui,sans-serif}
+    #rotate{display:none}
+    @media(orientation:portrait) and (max-aspect-ratio:3/4){
+      #rotate{display:block;position:fixed;top:12%;width:52px;stroke:#fff3cf;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    }
+  </style>
+</head>
+<body>
+  <svg id="rotate" viewBox="0 0 52 52" aria-hidden="true"><rect x="7" y="15" width="38" height="22" rx="4" transform="rotate(-35 26 26)"/><path d="M5 20A19 19 0 0 1 24 4m-6-2 6 2-4 5M47 32a19 19 0 0 1-19 16m6 2-6-2 4-5"/></svg>
+  <canvas id="canvas" tabindex="0" aria-label="Fruiten Free"></canvas>
+  <div id="loading"><img src="logo.png" alt="Fruiten"><progress aria-label="Fruiten"></progress><div id="notice" role="alert"></div></div>
+  <script src="index.js?v=e86365655b9b60d2"></script>
+  <script>
+    const files = {'index.wasm':'index.wasm.bin?v=9ed85643181ce4cb', 'index.pck':'index.pck.bin?v=dd4386ea0aae2a61'};
+    async function fetchFruiten(file) {
+      const response = await fetch(files[file] || file);
+      if (!response.ok || !files[file]) return response;
+      const type = file === 'index.wasm' ? 'application/wasm' : 'application/octet-stream';
+      return new Response(response.body.pipeThrough(new DecompressionStream('gzip')), {headers:{'Content-Type':type}});
+    }
+    const canvas = document.getElementById('canvas');
+    const progress = document.querySelector('progress');
+    const language = new URLSearchParams(location.search).get('lang');
+    const locale = ['ko','en','ja','zh','es'].includes(language) ? language : navigator.language;
+    document.documentElement.lang = locale;
+    function resize() {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      const scale = Math.min(devicePixelRatio, 2280 / w, 1080 / h);
+      canvas.width = Math.round(w * scale);
+      canvas.height = Math.round(h * scale);
+    }
+    resize();
+    new ResizeObserver(resize).observe(canvas);
+    async function play() {
+      const missing = Engine.getMissingFeatures({threads:false});
+      if (!window.DecompressionStream) missing.push('DecompressionStream');
+      if (missing.length) throw new Error(missing.join(', '));
+      const engine = new Engine({"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15390300,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+      await engine.startGame({canvas, onProgress(done, total) {
+        if (total > 0) progress.value = done / total;
+      }});
+      document.getElementById('loading').remove();
+    }
+    function failed(error) {
+      console.error(error);
+      progress.remove();
+      document.getElementById('notice').textContent = locale.startsWith('ko')
+        ? '게임을 열지 못했습니다. 최신 브라우저에서 새로고침해 주세요.'
+        : 'Could not start the game. Reload in an up-to-date browser.';
+    }
+    // The engine's streaming WebAssembly compiler can reject outside startGame().
+    const bootError = event => failed(event.reason);
+    window.addEventListener('unhandledrejection', bootError);
+    play().catch(failed).finally(() => window.removeEventListener('unhandledrejection', bootError));
+  </script>
+</body>
+</html>
