@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>날아라 백숙희 | ORAKGARAK Games</title>
+<link rel="icon" href="../img/favicon-32.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#f3f0e9;font:600 15px/1.4 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;min-height:100dvh}
+main{width:min(100%,calc((100vh - 52px)*16/9));width:min(100%,calc((100dvh - 52px)*16/9))}
+#screen{width:100%;aspect-ratio:16/9;position:relative;background:black}
+canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}
+#screen:fullscreen{display:grid;place-items:center}
+#screen:fullscreen canvas,#screen:fullscreen #cover{width:min(100vw,177.7778vh);height:min(100vh,56.25vw);margin:auto}
+#cover{position:absolute;inset:0;background:linear-gradient(0deg,#080b16ee,#0a0c1566 66%,#080b1644),url(../img/baek-station.webp) 56% center / cover;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,3.8vh,36px)}
+#logo{width:min(48%,65vh);height:43%;object-fit:contain;filter:drop-shadow(0 6px 9px #07091566)}
+button,a{font:inherit;color:inherit;background:none;text-decoration:none;cursor:pointer;border:0;padding:0}
+#play{background:#ffb13d;color:#111420;min-width:min(82%,268px);font-size:clamp(16px,2.7vh,24px);font-weight:900;padding:.62em 1.4em;box-shadow:0 4px #b95623}
+#play:not(:disabled):hover{background:#ffcc71}
+#play:disabled{cursor:wait;background:linear-gradient(to right,#ffb13d var(--ratio),#eee0c9 var(--ratio))}
+#notice{margin:0;text-align:center;text-wrap:balance;max-width:90%;font-size:clamp(12px,1.8vh,16px);text-shadow:0 2px 5px #000}
+nav,nav a,nav button{display:flex;align-items:center;gap:8px}
+nav{justify-content:space-between;padding:0 clamp(10px,1.4vw,22px);height:52px;color:#c2bdb5;font-size:clamp(12px,1.1vw,15px)}
+nav a,nav button{min-height:42px}
+nav a:hover,nav button:hover{color:white}
+nav a:first-child{margin-right:auto}
+nav a+a{margin-left:12px}
+nav button{margin-left:14px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+[hidden]{display:none!important}
+@media(max-width:600px),(max-height:420px){#cover{gap:10px}#logo{height:36%}#play{min-width:46%;padding:.42em 1.2em}nav a,nav button{gap:4px;margin-left:0}nav a+a{margin-left:0}nav svg{width:14px}nav{gap:10px}}
+</style>
+</head>
+<body>
+<main>
+  <div id="screen">
+    <canvas id="game" width="1280" height="720" tabindex="0"></canvas>
+    <div id="cover">
+      <img id="logo" alt="날아라 백숙희">
+      <button id="play" type="button"></button>
+      <p id="notice" role="status"></p>
+    </div>
+  </div>
+  <nav>
+    <a href="../fly-baek-suk-hee.html" id="back" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></svg><span></span></a>
+    <a href="https://godotengine.org/license/" target="_blank" rel="noopener">Godot</a>
+    <a href="https://orakgarakgames.itch.io/fly-baek-suk-hee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M4 15v6h16v-6"/></svg>Windows</a>
+    <button id="full" type="button"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span></span></button>
+  </nav>
+</main>
+<script src="game.js"></script>
+<script>
+'use strict';
+const build = {"save":"BaekSukhee-Web-Free-1798552655018","bytes":99201331,"wasm":{"size":39514754,"files":["wasm-23332c6fec99ac77.bin","wasm-3994ca7066de3cb5.bin"]},"pck":{"size":125209404,"files":["pck-9345902412c9155b.bin","pck-20d8dedadd8e16b2.bin","pck-975035d994a8d78d.bin","pck-dd8d3d2a3b86c25f.bin"]}};
+const labels = {
+  ko: ['날아라 백숙희','무료 데모 시작','클릭 또는 Enter로 시작한 뒤 게임패드도 쓸 수 있습니다.','게임 소개','전체 화면','준비 중','다시 시도','게임을 불러오지 못했습니다.','최신 브라우저와 WebGL 2가 필요합니다.','게임 종료','다시 시작','브라우저 저장소를 사용할 수 없습니다. 페이지를 닫거나 새로고침하면 진행 기록이 사라집니다.'],
+  en: ['Fly, Baek Suk-hee!','Play free demo','Click or press Enter to start. Gamepads work in-game.','About','Fullscreen','Loading','Retry','Could not load the game.','A modern browser with WebGL 2 is required.','Game closed','Play again','Browser storage is unavailable. Closing or reloading this page will erase your progress.'],
+  ja: ['それいけ！ペク・スッキ','無料デモをプレイ','クリックかEnterで開始。ゲーム中はゲームパッドも使えます。','ゲーム紹介','全画面','準備中','再試行','ゲームを読み込めませんでした。','WebGL 2 対応の最新ブラウザが必要です。','ゲーム終了','もう一度プレイ','ブラウザに保存できません。ページを閉じるか再読み込みすると進行状況が失われます。'],
+  es: ['¡Vuela, Baek Suk-hee!','Jugar la demo gratis','Haz clic o pulsa Intro para empezar. Puedes jugar con mando.','Información','Pantalla completa','Cargando','Reintentar','No se pudo cargar el juego.','Se requiere un navegador moderno con WebGL 2.','Juego cerrado','Volver a jugar','No se puede guardar en el navegador. Si cierras o recargas la página, perderás tu progreso.'],
+  zh: ['飞吧！白淑姬','开始免费试玩','点击或按回车键开始，进入游戏后可使用手柄。','游戏介绍','全屏','加载中','重试','无法加载游戏。','请使用支持 WebGL 2 的新版浏览器。','游戏已退出','再玩一次','浏览器存储不可用。关闭或刷新页面后，游戏进度将丢失。']
+};
+let pref = new URLSearchParams(location.search).get('lang');
+try { pref ||= localStorage.getItem('lang'); } catch {}
+const lang = [pref, ...(navigator.languages || []).map(code => code.slice(0,2)), 'en'].find(code => Object.hasOwn(labels, code));
+const t = labels[lang];
+window.baekStorageWarning = () => window.alert(t[11]);
+const $ = id => document.getElementById(id);
+const canvas = $('game'), cover = $('cover'), play = $('play'), full = $('full');
+document.documentElement.lang = lang;
+document.title = t[0] + ' | ORAKGARAK Games';
+$('logo').src = `../img/baek-logo-${lang}.png`;
+$('logo').alt = canvas.ariaLabel = t[0];
+$('back').href += '?lang=' + lang;
+$('back').querySelector('span').textContent = t[3];
+full.querySelector('span').textContent = t[4];
+full.hidden = !document.fullscreenEnabled;
+full.onclick = async () => {
+  await $('screen').requestFullscreen();
+  (cover.hidden ? canvas : play).focus();
+};
+document.onfullscreenchange = () => { if (cover.hidden) canvas.focus(); };
+canvas.oncontextmenu = event => event.preventDefault();
+let loaded = 0;
+async function unpack(asset) {
+  const buffer = new Uint8Array(asset.size);
+  let offset = 0;
+  for (const name of asset.files) {
+    const response = await fetch(name);
+    if (!response.ok) throw Error(`${name}: ${response.status}`);
+    const meter = new TransformStream({ transform(data, controller) {
+      loaded += data.length;
+      const percent = Math.floor(100 * loaded / build.bytes) + '%';
+      play.style.setProperty('--ratio', percent);
+      play.textContent = t[5] + ' ' + percent;
+      controller.enqueue(data);
+    }});
+    const reader = response.body.pipeThrough(meter).pipeThrough(new DecompressionStream('gzip')).getReader();
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer.set(value, offset);
+      offset += value.length;
+    }
+  }
+  if (offset !== buffer.length) throw Error('Incomplete download');
+  return buffer.buffer;
+}
+function finish(error) {
+  if (error) console.error(error);
+  cover.hidden = false;
+  $('notice').textContent = error ? t[7] : t[9];
+  play.textContent = error ? t[6] : t[10];
+  play.disabled = false;
+  play.onclick = () => location.reload();
+}
+async function launch() {
+  play.disabled = true;
+  play.textContent = t[5];
+  play.style.setProperty('--ratio', '0%');
+  try {
+    const engine = new Engine({
+      canvas, executable: 'game', canvasResizePolicy: 0, focusCanvas: true,
+      persistentPaths: ['/userfs/' + build.save], args: ['--main-pack', 'game.pck'],
+      onExit: code => finish(code ? Error('Exit ' + code) : null)
+    });
+    const wasm = unpack(build.wasm);
+    window.openWasm = async () => new Response(await wasm, { headers: { 'Content-Type': 'application/wasm' } });
+    const [, pack] = await Promise.all([engine.init('game'), unpack(build.pck), wasm]);
+    delete window.openWasm;
+    engine.copyToFS('game.pck', pack);
+    await engine.start();
+    cover.hidden = true;
+    canvas.focus();
+  } catch (error) { finish(error); }
+}
+play.textContent = t[1];
+$('notice').textContent = t[2] + ' / ' + Math.ceil(build.bytes / 1e6) + ' MB';
+if (typeof Engine === 'undefined') finish(Error('Loader unavailable'));
+else if (!window.DecompressionStream || !Engine.isWebGLAvailable(2)) {
+  $('notice').textContent = t[8];
+  play.hidden = true;
+} else {
+  play.onclick = launch;
+  play.focus({preventScroll:true});
+}
+</script>
+</body>
+</html>
