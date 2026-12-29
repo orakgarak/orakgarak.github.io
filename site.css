@@ -60,7 +60,8 @@ header{position:sticky;top:0;z-index:30;background:var(--bg)}
 .bill h2{font-size:clamp(54px,5.65vw,86px);font-weight:900;letter-spacing:-.075em;margin-left:-.046em}
 html:not(:lang(ko)) .bill h2{font-size:clamp(39px,4.4vw,72px);letter-spacing:-.04em}
 @media(min-width:761px){
-  html:lang(es) .bill h2{font-size:clamp(39px,4vw,66px)}
+  html:lang(en) .bill h2{font-size:clamp(33px,4.1vw,60px)}
+  html:lang(es) .bill h2{font-size:clamp(27px,3.4vw,50px)}
 }
 .bill p{margin-top:17px;font-size:clamp(18px,1.65vw,25px);line-height:1.5;letter-spacing:-.04em;color:#e9e7e1}
 .bill .actions{column-gap:28px;margin-top:34px;font-size:17px}
@@ -245,6 +246,7 @@ footer:not(:target) #contact-note{display:none}
   .bill .copy{width:100%;padding:20px 0 40px;text-align:center}
   .bill h2{font-size:clamp(41px,10.8vw,60px)}
   html:not(:lang(ko)) .bill h2{font-size:clamp(29px,7.5vw,48px)}
+  html:lang(es) .bill h2{font-size:clamp(24px,7.5vw,48px)}
   .bill p{margin-top:14px;font-size:clamp(15px,4.16vw,20px);text-wrap:balance}
   .bill .actions{justify-content:center;margin-top:26px;font-size:15px}
   .actions .btn{padding-inline:18px;min-height:48px;gap:8px}
