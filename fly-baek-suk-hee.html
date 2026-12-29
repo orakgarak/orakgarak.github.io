@@ -5,35 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>날아라 백숙희 | ORAKGARAK Games</title>
   <meta name="description" content="지하철에 버려진 물건들이 성난 도깨비가 됐습니다. 백숙희 할머니가 휠체어를 타고 혼내러 갑니다. 무료 데모를 플레이해 보세요.">
-  <meta property="og:image" content="https://orakgarakgames.com/img/og-baek.jpg">
+  <meta property="og:image" content="https://orakgarakgames.com/img/baek-station.webp">
   <meta name="theme-color" content="#090909">
   <link rel="icon" href="img/favicon-32.png">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="toy.js"></script>
-  <script defer src="gallery.js"></script>
-  <script defer src="site.js" blocking="render"></script>
+  <link rel="stylesheet" href="site.css?v=showcase">
+  <script defer src="toy.js?v=showcase"></script>
+  <script defer src="gallery.js?v=showcase"></script>
+  <script defer src="site.js?v=showcase" blocking="render"></script>
 </head>
 <body>
-<main>
-<section class="cover" style="--focus:50%;--focus-m:86%;--logo:30vw;--measure:20em">
-  <img class="bg" src="img/baek-station.webp" alt="">
-  <h1><img class="logo" data-baek-logo alt="날아라 백숙희"></h1>
-  <p data-i="baekDesc">지하철에 버려진 물건들이 성난 도깨비가 됐습니다. 백숙희 할머니가 휠체어를 타고 혼내러 갑니다.</p>
-  <span class="facts"><span data-i="action">액션</span> · PC · <span data-i="inDev">개발 중</span></span>
-  <div style="display:flex;flex-wrap:wrap;align-items:center;column-gap:28px">
-    <a class="btn" href="fly-baek-demo/index.html" data-i="playDemo">무료 데모 플레이</a>
-    <a href="https://orakgarakgames.itch.io/fly-baek-suk-hee" target="_blank" rel="noopener" style="margin-top:30px;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 15v6h16v-6"/></svg>Windows
-    </a>
+<main class="wrap">
+<section class="cover">
+  <div class="art"><img src="img/baek-station.webp" alt=""></div>
+  <div class="copy">
+    <h1><img class="logo" data-baek-logo src="img/baek-logo-ko.png" width="720" height="437" alt="날아라 백숙희"></h1>
+    <p data-i="baekDesc">지하철에 버려진 물건들이 성난 도깨비가 됐습니다. 백숙희 할머니가 휠체어를 타고 혼내러 갑니다.</p>
+    <span class="facts"><span data-i="action">액션</span> · PC · <span data-i="inDev">개발 중</span></span>
+    <div class="actions">
+      <a class="btn" href="fly-baek-demo/index.html" data-i="playDemo">무료 데모 플레이</a>
+      <a class="download" href="https://orakgarakgames.itch.io/fly-baek-suk-hee" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 15v6h16v-6"/></svg>Windows
+      </a>
+    </div>
   </div>
 </section>
 <section class="say" data-toy>
   <h2 data-words="baekSay"><span class="letter">휠체어엔</span> <span class="letter">엔진이</span> <span class="letter">없습니다.</span><br><span class="letter">총이</span> <span class="letter">있습니다.</span></h2>
   <p class="brief" data-i="baekNote">쏘면 밀립니다. 앞으로 가려면 뒤를 쏘세요.</p>
+  <button class="hint" type="button" data-i="hint">아무 데나 누르세요. 할머니가 쏩니다.</button>
   <img class="granny" src="img/granny.webp" width="1091" height="1305" alt="">
   <canvas aria-hidden="true"></canvas>
 </section>
-<section class="strip trio" data-slide>
+<section class="strip trio">
   <div>
     <button type="button"><img loading="lazy" src="img/baek-1.webp" alt="철갑 거북 전차와 맞붙은 백숙희"></button>
     <button type="button"><img loading="lazy" src="img/baek-2.webp" alt="승강장을 뚫고 들어온 열차 두 대"></button>

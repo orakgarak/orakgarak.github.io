@@ -8,36 +8,50 @@
   <meta property="og:image" content="https://orakgarakgames.com/img/og-image.jpg">
   <meta name="theme-color" content="#090909">
   <link rel="icon" href="img/favicon-32.png">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="site.js?v=4ac959d639" blocking="render"></script>
+  <link rel="stylesheet" href="site.css?v=showcase">
+  <script defer src="site.js?v=showcase" blocking="render"></script>
 </head>
 <body>
-<main class="catalog">
-  <h1 class="big" data-i="gamesTitle">우리가 만드는 게임</h1>
-  <a class="panel" data-scene="baek" data-slide style="--focus:100%" href="fly-baek-suk-hee.html">
-    <div class="shot"><img src="img/baek-station.webp" alt=""></div>
+<main class="catalog wrap">
+  <h1 data-i="gamesTitle">우리가 만드는 게임</h1>
+  <article class="panel">
+    <a class="art" href="fly-baek-suk-hee.html" data-label="baekName">
+      <img src="img/baek-station.webp" alt="">
+    </a>
     <div class="copy">
-      <img class="logo" data-baek-logo alt="날아라 백숙희">
+      <h2 data-i="baekName">날아라 백숙희</h2>
       <p data-i="baekDesc">지하철에 버려진 물건들이 성난 도깨비가 됐습니다. 백숙희 할머니가 휠체어를 타고 혼내러 갑니다.</p>
-      <span class="facts"><strong><span data-i="freeDemo">무료 데모</span> · </strong><span data-i="action">액션</span> · PC · <span data-i="inDev">개발 중</span></span>
+      <span class="facts"><span data-i="action">액션</span> · PC · <span data-i="inDev">개발 중</span></span>
+      <div class="actions">
+        <a class="more" href="fly-baek-demo/index.html" data-i="playDemo">무료 데모 플레이</a>
+        <a class="more" href="fly-baek-suk-hee.html" data-i="gameInfo">게임 소개</a>
+      </div>
     </div>
-  </a>
-  <a class="panel" data-scene="race" data-slide style="--focus:60%" href="run-baek-suk-hee.html">
-    <div class="shot"><img loading="lazy" src="img/race-hero.webp?v=d679afa798" alt=""></div>
+  </article>
+  <article class="panel">
+    <a class="art" href="run-baek-suk-hee.html" data-label="runName"><img loading="lazy" src="img/race-hero.webp?v=d679afa798" alt=""></a>
     <div class="copy">
-      <img class="logo" data-run-logo width="960" height="583" alt="달려라 백숙희">
+      <h2 data-i="runName">달려라 백숙희</h2>
       <p data-i="runDesc">총 반동으로 달리는 휠체어 레이싱.</p>
-      <span class="facts"><strong data-run-demo style="display:none"><span data-i="freeDemo">무료 데모</span> · </strong><span data-i="shootRace">슈팅 레이싱</span> · PC · <span data-i="inDev">개발 중</span></span>
+      <span class="facts"><span data-i="shootRace">슈팅 레이싱</span> · PC · <span data-i="inDev">개발 중</span></span>
+      <div class="actions">
+        <a class="more" data-run-demo style="display:none" target="_blank" rel="noopener noreferrer" data-i="playDemo">무료 데모 플레이</a>
+        <a class="more" href="run-baek-suk-hee.html" data-i="gameInfo">게임 소개</a>
+      </div>
     </div>
-  </a>
-  <a class="panel" data-scene="fruiten" data-slide href="fruiten.html">
-    <div class="shot"><img loading="lazy" src="img/fruiten_android_02_drag.jpg?v=cd3d5fd" alt=""></div>
+  </article>
+  <article class="panel">
+    <a class="art" href="fruiten.html"><img data-fruiten-title src="img/fruiten-title-ko.webp" width="1596" height="840" loading="lazy" alt="Fruiten"></a>
     <div class="copy">
-      <img class="logo" src="img/fruiten-logo.png" alt="Fruiten">
+      <h2>Fruiten</h2>
       <p data-i="fruitenDesc">합이 10이 되도록 과일을 묶어 파는 퍼즐 게임입니다.</p>
-      <span class="facts"><strong><span data-i="freeDemo">무료 데모</span> · </strong><span data-i="puzzle">퍼즐</span> · Android / iOS · <span data-i="inDev">개발 중</span></span>
+      <span class="facts"><span data-i="puzzle">퍼즐</span> · Android / iOS · <span data-i="inDev">개발 중</span></span>
+      <div class="actions">
+        <a class="more" href="fruiten-demo/index.html" target="_blank" rel="noopener noreferrer" data-i="playDemo">무료 데모 플레이</a>
+        <a class="more" href="fruiten.html" data-i="gameInfo">게임 소개</a>
+      </div>
     </div>
-  </a>
+  </article>
 </main>
 </body>
 </html>

@@ -6,7 +6,7 @@ const ball = rally.querySelector('.ball');
 const ends = [...rally.querySelectorAll('.end img')];
 const total = rally.querySelector('.score b');
 if (!calm) {
-  let place = 0, way = 1, speed = .6, count = 0, last = 0, running = false;
+  let place = .5, way = 1, speed = .6, count = 0, last = 0, running = false;
   const play = now => {
     const dt = Math.min(.05, Math.max(0, now - last) / 1000);
     last = now;
@@ -24,14 +24,15 @@ if (!calm) {
     if (running) requestAnimationFrame(play);
   };
   new IntersectionObserver(([entry]) => {
-    const start = entry.isIntersecting && !running;
-    running = entry.isIntersecting;
-    if (start) {
-      last = performance.now();
-      requestAnimationFrame(play);
-    }
+    if (!entry.isIntersecting) running = false;
   }).observe(court);
-  rally.addEventListener('click', () => speed = Math.min(3.4, speed + .7));
+  court.addEventListener('click', () => {
+    speed = Math.min(3.4, speed + .7);
+    if (running) return;
+    running = true;
+    last = performance.now();
+    requestAnimationFrame(play);
+  });
 }
 
 const start = document.querySelector('.start');
@@ -68,9 +69,9 @@ start.querySelector('button').onclick = e => {
 let flying = [], sky = null;
 function burst(x, y) {
   const unit = Math.min(1.3, Math.max(.7, innerWidth / 1440));
-  for (let i = 0; toys.length && i < 28; i++) {
+  for (let i = 0; i < toys.length; i++) {
     const toy = toys[i % toys.length];
-    const angle = -Math.PI / 2 + (Math.random() - .5) * 2.3, power = (720 + Math.random() * 900) * unit;
+    const angle = -Math.PI / 2 + (Math.random() - .5) * 2.3, power = (520 + Math.random() * 400) * unit;
     flying.push({...toy, x, y, vx: Math.cos(angle) * power, vy: Math.sin(angle) * power, r: 0, vr: (Math.random() - .5) * 11, size: toy.size() * unit});
   }
   if (sky || !flying.length) return;

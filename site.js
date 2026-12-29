@@ -2,7 +2,7 @@
 'use strict';
 const T={
 en:{menu:"Menu",navHome:"Home",navGames:"Games",navAbout:"About the studio",navContact:"Contact",studio:"ORAKGARAK Games",
- tagline:"We make games that are chaotically fun.",ctaGames:"See our games",hint:"Press anywhere. Grandma shoots.",gamesTitle:"Our Games",nextGame:"Next game",
+ tagline:"We make games that are chaotically fun.",ctaGames:"See our games",hint:"Press anywhere. Grandma shoots.",gamesTitle:"Our Games",nextGame:"Next game",gameInfo:"About the game",language:"Language",
  baekTitle:"GREAT KOREAN GRANMA: FLY, BAEK SUK-HEE!",baekName:"FLY, BAEK SUK-HEE!",baekDesc:"Things left behind on the subway have turned into angry dokkaebi, the goblins of Korean folklore. Grandma Baek Suk-hee heads out in her wheelchair to teach them a lesson.",
  baekSay:"This|wheelchair|has|no|engine.\nIt|has|a|gun.",baekNote:"Shoot, and the recoil shoves you back. To go forward, shoot behind you.",freeDemo:"Free demo",playDemo:"Play the free demo",
  runTitle:"GREAT KOREAN GRANMA: RUN, BAEK SUK-HEE!",runName:"RUN, BAEK SUK-HEE!",runDesc:"Wheelchair racing powered by gun recoil.",
@@ -14,7 +14,7 @@ en:{menu:"Menu",navHome:"Home",navGames:"Games",navAbout:"About the studio",navC
  startSay:"I'll explain later.\nJust press it.",start:"Start",startDone:"Hey, this is fun!",startTime:"It took {n} seconds to get fun. That's the kind of game I want to make.",
  shootRace:"Shooter racing",action:"Action",puzzle:"Puzzle",inDev:"In development",privacy:"Privacy Policy",contactTitle:"Get in touch",contactDesc:"Questions, bug reports or business inquiries? Send us an email."},
 ko:{menu:"메뉴",navHome:"홈",navGames:"게임",navAbout:"스튜디오 소개",navContact:"문의",studio:"오락가락 게임즈",
- tagline:"정신없이 재밌는 게임을 만듭니다.",ctaGames:"게임 보러 가기",hint:"아무 데나 누르세요. 할머니가 쏩니다.",gamesTitle:"우리가 만드는 게임",nextGame:"다음 게임",
+ tagline:"정신없이 재밌는 게임을 만듭니다.",ctaGames:"게임 보러 가기",hint:"아무 데나 누르세요. 할머니가 쏩니다.",gamesTitle:"우리가 만드는 게임",nextGame:"다음 게임",gameInfo:"게임 소개",language:"언어",
  baekTitle:"날아라 백숙희",baekName:"날아라 백숙희",baekDesc:"지하철에 버려진 물건들이 성난 도깨비가 됐습니다. 백숙희 할머니가 휠체어를 타고 혼내러 갑니다.",
  baekSay:"휠체어엔|엔진이|없습니다.\n총이|있습니다.",baekNote:"쏘면 밀립니다. 앞으로 가려면 뒤를 쏘세요.",freeDemo:"무료 데모",playDemo:"무료 데모 플레이",
  runTitle:"달려라 백숙희",runName:"달려라 백숙희",runDesc:"총 반동으로 달리는 휠체어 레이싱.",
@@ -26,7 +26,7 @@ ko:{menu:"메뉴",navHome:"홈",navGames:"게임",navAbout:"스튜디오 소개"
  startSay:"설명은 나중에 하겠습니다.\n일단 눌러 보세요.",start:"시작",startDone:"어, 재밌다!",startTime:"재밌어지기까지 {n}초 걸렸습니다. 이런 게임을 만들고 싶습니다.",
  shootRace:"슈팅 레이싱",action:"액션",puzzle:"퍼즐",inDev:"개발 중",privacy:"개인정보처리방침",contactTitle:"문의하기",contactDesc:"게임 문의, 버그 제보, 사업 제안은 메일로 보내 주세요."},
 ja:{menu:"メニュー",navHome:"ホーム",navGames:"ゲーム",navAbout:"スタジオ紹介",navContact:"お問い合わせ",studio:"ORAKGARAK Games",
- tagline:"目が回るほど面白いゲームを作っています。",ctaGames:"ゲームを見る",hint:"どこでも押してください。おばあちゃんが撃ちます。",gamesTitle:"ゲーム紹介",nextGame:"次のゲーム",
+ tagline:"目が回るほど面白いゲームを作っています。",ctaGames:"ゲームを見る",hint:"どこでも押してください。おばあちゃんが撃ちます。",gamesTitle:"ゲーム紹介",nextGame:"次のゲーム",gameInfo:"ゲーム紹介",language:"言語",
  baekTitle:"それいけ！ペク・スッキ",baekName:"それいけ！ペク・スッキ",baekDesc:"地下鉄に捨てられた物たちが、怒れる韓国の妖怪トッケビになりました。ペク・スッキおばあちゃんが車いすに乗って、こらしめに行きます。",
  baekSay:"車いすに|エンジンは|ありません。\n銃が|あります。",baekNote:"撃つと反動で押されます。前に進みたければ、後ろを撃ちましょう。",freeDemo:"無料デモ",playDemo:"無料デモをプレイ",
  runTitle:"走れ！ペク・スッキ",runName:"走れ！ペク・スッキ",runDesc:"銃の反動で走る車いすレース。",
@@ -38,7 +38,7 @@ ja:{menu:"メニュー",navHome:"ホーム",navGames:"ゲーム",navAbout:"ス�
  startSay:"説明はあとにします。\nまずは押してみてください。",start:"スタート",startDone:"あれ、楽しい！",startTime:"楽しくなるまで{n}秒かかりました。こういうゲームを作りたいと思っています。",
  shootRace:"シューティングレース",action:"アクション",puzzle:"パズル",inDev:"開発中",privacy:"プライバシーポリシー",contactTitle:"お問い合わせ",contactDesc:"ゲームに関するご質問、不具合のご報告、お仕事のご相談はメールでどうぞ。"},
 es:{menu:"Menú",navHome:"Inicio",navGames:"Juegos",navAbout:"El estudio",navContact:"Contacto",studio:"ORAKGARAK Games",
- tagline:"Hacemos juegos locamente divertidos.",ctaGames:"Ver juegos",hint:"Pulsa donde quieras. La abuela dispara.",gamesTitle:"Nuestros juegos",nextGame:"Siguiente juego",
+ tagline:"Hacemos juegos locamente divertidos.",ctaGames:"Ver juegos",hint:"Pulsa donde quieras. La abuela dispara.",gamesTitle:"Nuestros juegos",nextGame:"Siguiente juego",gameInfo:"Sobre el juego",language:"Idioma",
  baekTitle:"LA GRAN ABUELA COREANA: ¡VUELA, BAEK SUK-HEE!",baekName:"¡VUELA, BAEK SUK-HEE!",baekDesc:"Las cosas abandonadas en el metro se han convertido en dokkaebi furiosos, los duendes de Corea. La abuela Baek Suk-hee sale en su silla de ruedas a darles una lección.",
  baekSay:"Esta|silla|no|tiene|motor.\nTiene|un|arma.",baekNote:"Cada disparo te empuja en sentido contrario. Para avanzar, dispara hacia atrás.",freeDemo:"Demo gratis",playDemo:"Jugar la demo gratis",
  runTitle:"LA GRAN ABUELA COREANA: ¡CORRE, BAEK SUK-HEE!",runName:"¡CORRE, BAEK SUK-HEE!",runDesc:"Carreras en silla de ruedas impulsadas por el retroceso de las armas.",
@@ -50,7 +50,7 @@ es:{menu:"Menú",navHome:"Inicio",navGames:"Juegos",navAbout:"El estudio",navCon
  startSay:"Ya lo explicaré luego.\nTú pulsa.",start:"Empezar",startDone:"¡Oye, qué divertido!",startTime:"Ha tardado {n} segundos en ser divertido. Así son los juegos que quiero hacer.",
  shootRace:"Carreras y disparos",action:"Acción",puzzle:"Puzle",inDev:"En desarrollo",privacy:"Política de privacidad",contactTitle:"Contacto",contactDesc:"¿Preguntas, errores o propuestas comerciales? Escríbenos por correo."},
 zh:{menu:"菜单",navHome:"首页",navGames:"游戏",navAbout:"关于工作室",navContact:"联系我们",studio:"ORAKGARAK Games",
- tagline:"我们制作疯狂好玩的游戏。",ctaGames:"查看游戏",hint:"随便点哪里，奶奶都会开枪。",gamesTitle:"我们的游戏",nextGame:"下一款游戏",
+ tagline:"我们制作疯狂好玩的游戏。",ctaGames:"查看游戏",hint:"随便点哪里，奶奶都会开枪。",gamesTitle:"我们的游戏",nextGame:"下一款游戏",gameInfo:"游戏介绍",language:"语言",
  baekTitle:"飞吧！白淑姬",baekName:"飞吧！白淑姬",baekDesc:"被丢弃在地铁里的东西，变成了愤怒的鬼怪。白淑姬奶奶坐上轮椅，去教训它们。",
  baekSay:"轮椅上|没有|引擎，\n只有|枪。",baekNote:"一开枪就会被推开。想前进，就往后开枪。",freeDemo:"免费试玩",playDemo:"开始免费试玩",
  runTitle:"跑吧！白淑姬",runName:"跑吧！白淑姬",runDesc:"靠枪的后坐力飞驰的轮椅竞速。",
@@ -73,91 +73,81 @@ const TOP=`<svg width="0" height="0" style="position:absolute" aria-hidden="true
   <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" transform="translate(1.56 1.56) scale(.87)" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
 </svg>
 <header>
-  <details>
-    <summary class="menu-toggle">
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
-        <path class="bars" d="M0 5H24M0 12H24M0 19H24"/>
+  <div class="bar wrap">
+    <a class="brand" href="index.html" data-label="navHome"><img src="img/studio-logo.png" width="1200" height="381" alt="ORAKGARAK Games"></a>
+    <label class="language">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+        <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/>
+      </svg>
+      <select id="lang" data-label="language">
+        <option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="es">Español</option><option value="zh">简体中文</option>
+      </select>
+    </label>
+    <button type="button" class="menu-toggle" data-label="menu" aria-expanded="false" aria-controls="site-menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <path class="bars" d="M3 8h18M3 16h18"/>
         <path class="cross" d="M5 5L19 19M19 5L5 19"/>
       </svg>
-      <span data-i="menu"></span>
-    </summary>
-    <nav id="site-menu">
-      <a href="index.html" data-i="navHome"></a>
+    </button>
+    <nav id="site-menu" data-label="menu">
       <a href="games.html" data-i="navGames"></a>
       <a href="about.html" data-i="navAbout"></a>
       <a href="#contact" data-i="navContact"></a>
     </nav>
-  </details>
-  <a class="brand" href="index.html"><img src="img/studio-logo.png" alt="ORAKGARAK Games"></a>
-  <div class="tools">
-    <select id="lang" aria-label="Language">
-      <option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="es">Español</option><option value="zh">简体中文</option>
-    </select>
   </div>
 </header>`;
 
-const BOTTOM=`<footer id="contact">
-  <div class="row">
-    <a class="brand" href="index.html"><img src="img/favicon-512.png" alt="ORAKGARAK Games"></a>
+const BOTTOM=`<footer id="contact" class="wrap" tabindex="-1">
+    <small>&copy; 2026 ORAKGARAK Games</small>
     <span class="icons">
       <a class="sns" href="https://www.youtube.com/@OrakGarakGames" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-yt"/></svg></a>
       <a class="sns" href="https://www.instagram.com/orakgarakgames/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ig"/></svg></a>
       <a class="sns" href="https://www.tiktok.com/@orakgarak.games" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tt"/></svg></a>
       <a class="sns" href="https://x.com/ORAKGARAKGames" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></a>
     </span>
-    <a class="email" href="mailto:contact@orakgarakgames.com" aria-describedby="contact-note"><span data-i="contactTitle"></span>contact@orakgarakgames.com</a>
-  </div>
-  <small>&copy; 2026 ORAKGARAK Games<span id="contact-note" data-i="contactDesc"></span></small>
+    <a class="email" href="mailto:contact@orakgarakgames.com" aria-describedby="contact-note">contact@orakgarakgames.com</a>
+    <p id="contact-note" data-i="contactDesc"></p>
 </footer>`;
 
 const main=document.querySelector('main');
 main.insertAdjacentHTML('beforebegin',TOP);
 main.insertAdjacentHTML('afterend',BOTTOM);
 
-const menu=document.querySelector('header details');
-const toggle=menu.querySelector('summary');
-const socials=document.querySelector('footer .icons');
-document.querySelector('.tools').append(socials.cloneNode(true));
-menu.querySelector('nav').append(socials.cloneNode(true));
+const menu=document.getElementById('site-menu');
+const toggle=document.querySelector('.menu-toggle');
+const expanded=()=>toggle.getAttribute('aria-expanded')==='true';
+const closeMenu=()=>toggle.setAttribute('aria-expanded','false');
+toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(!expanded()));
 document.addEventListener('click',e=>{
-  if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false;
+  if(expanded()&&!toggle.contains(e.target))closeMenu();
 });
-document.addEventListener('focusin',e=>{if(!menu.contains(e.target))menu.open=false});
+document.addEventListener('focusin',e=>{
+  if(expanded()&&!menu.contains(e.target)&&e.target!==toggle)closeMenu();
+});
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&menu.open){menu.open=false;toggle.focus()}
+  if(e.key==='Escape'&&expanded()){closeMenu();toggle.focus()}
 });
+const mobile=matchMedia('(max-width:760px)');
+if(mobile.addEventListener)mobile.addEventListener('change',closeMenu);
+else mobile.addListener(closeMenu);
 
-const slides=[...document.querySelectorAll('[data-slide]')];
-if(slides.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  let waiting=0;
-  const place=()=>{
-    waiting=0;
-    for(const el of slides){
-      const r=el.getBoundingClientRect(),reach=(innerHeight+r.height)/2;
-      el.style.setProperty('--p',Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/reach)).toFixed(4));
-    }
-  };
-  const queue=()=>{waiting=waiting||requestAnimationFrame(place)};
-  addEventListener('scroll',queue,{passive:true});
-  new ResizeObserver(queue).observe(document.body);
-}
 const page=location.pathname.split('/').pop()||'index.html';
 const demo=document.querySelector('[data-run-demo]');
-if(demo){
-  const url=location.protocol==='file:'?'http://127.0.0.1:8081/':'https://enhancements-competitions-next-resolve.z1.trycloudflare.com/';
+const runDemoUrl=location.protocol==='file:'?'http://127.0.0.1:8081/':'';
+if(demo&&runDemoUrl){
   const splash=new Image();
   splash.referrerPolicy='no-referrer';
   splash.onload=()=>{
-    if(demo.matches('a'))demo.href=url;
+    demo.href=runDemoUrl;
     demo.style.removeProperty('display');
   };
   addEventListener('pageshow',()=>{
     demo.style.display='none';
     demo.removeAttribute('href');
-    splash.src=url+'index.png?check='+Date.now();
+    splash.src=runDemoUrl+'index.png?check='+Date.now();
   });
 }
-menu.querySelectorAll('nav>a[href$=".html"]').forEach(a=>{
+menu.querySelectorAll('a[href$=".html"]').forEach(a=>{
   if(a.getAttribute('href')===page)a.setAttribute('aria-current','page');
 });
 
@@ -183,11 +173,12 @@ function carry(a){
 function apply(l){
   const t=T[l],gap=l==='ja'||l==='zh'?'':' ';document.documentElement.lang=l;
   // the word joiner keeps names such as Suk-hee and ペク・スッキ on one line
-  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[e.dataset.i].replace(/\w-(?=\w)|・/g,'$&\u2060'));
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[e.dataset.i].replace(/\|/g,gap).replace(/\w-(?=\w)|・/g,'$&\u2060'));
   document.querySelectorAll('[data-label]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.label]));
   document.querySelectorAll('[data-words]').forEach(e=>e.innerHTML=t[e.dataset.words].split('\n').map(line=>line.split('|').map(w=>`<span class="letter">${w}</span>`).join(gap)).join('<br>'));
   document.querySelectorAll('img[data-baek-logo]').forEach(g=>{g.src='img/baek-logo-'+l+'.png';g.alt=t.baekTitle});
   document.querySelectorAll('img[data-run-logo]').forEach(g=>{g.src='img/runbaek-'+l+'.webp';g.alt=t.runTitle});
+  document.querySelectorAll('img[data-fruiten-title]').forEach(g=>g.src='img/fruiten-title-'+l+'.webp');
   if(titleKey)document.title=t[titleKey]+' | ORAKGARAK Games';
   sel.value=l;
   try{localStorage.setItem('lang',l)}catch(e){}

@@ -10,7 +10,8 @@ const [previous, next, closeView] = viewer.querySelectorAll('button');
 const descriptions = shots.map(button => button.querySelector('img').alt);
 function updateLabels() {
   const ko = document.documentElement.lang === 'ko';
-  const title = document.querySelector('h1 .logo').alt;
+  const heading = document.querySelector('h1');
+  const title = heading.querySelector('.logo')?.alt || heading.textContent;
   shots.forEach((button, index) => {
     button.querySelector('img').alt = ko ? descriptions[index] : `${title} · ${index + 1} / ${shots.length}`;
   });

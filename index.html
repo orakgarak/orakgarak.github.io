@@ -22,65 +22,55 @@
 <link rel="apple-touch-icon" href="img/favicon-180.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="site.css">
-<script defer src="toy.js"></script>
-<script defer src="home.js"></script>
-<script defer src="site.js?v=4ac959d639" blocking="render"></script>
+<link rel="stylesheet" href="site.css?v=showcase">
+<script defer src="home.js?v=showcase"></script>
+<script defer src="site.js?v=showcase" blocking="render"></script>
 </head>
 <body>
 <main>
-<section class="stage" id="top" data-toy>
-  <h1 class="letters" aria-label="오락가락 게임즈" data-label="studio">
-    <span class="letter"><img src="img/letter-o.svg" width="846" height="864" alt=""></span>
-    <span class="letter joy"><img src="img/letter-rak.svg" width="859" height="864" alt=""><img class="hanja" src="img/letter-joy.svg" alt=""></span>
-    <span class="letter"><img src="img/letter-ga.svg" width="864" height="864" alt=""></span>
-    <span class="letter joy"><img src="img/letter-rak.svg" width="859" height="864" alt=""><img class="hanja" src="img/letter-joy.svg" alt=""></span>
-  </h1>
-  <div class="stage-foot">
-    <p class="lead" data-i="tagline">정신없이 재밌는 게임을 만듭니다.</p>
-    <a class="btn" href="games.html" data-i="ctaGames">게임 보러 가기</a>
-    <button class="hint" type="button" data-i="hint">아무 데나 누르세요. 할머니가 쏩니다.</button>
+<section class="poster" id="top">
+  <img class="subway" src="img/baek-station.webp" fetchpriority="high" alt="">
+  <div class="bill wrap">
+    <div class="copy">
+      <h1 data-i="baekName">날아라 백숙희</h1>
+      <p data-i="baekSay">휠체어엔 엔진이 없습니다. 총이 있습니다.</p>
+      <div class="actions">
+        <a class="btn" href="fly-baek-demo/index.html" data-i="playDemo">무료 데모 플레이</a>
+        <a class="more" href="fly-baek-suk-hee.html" data-i="gameInfo">게임 소개</a>
+      </div>
+    </div>
   </div>
-  <img class="granny" src="img/granny.webp" width="1091" height="1305" alt="">
-  <canvas aria-hidden="true"></canvas>
 </section>
-<section class="reel">
-  <div class="scene on" data-scene="baek" style="--focus:0%;--focus-m:86%"><img loading="lazy" src="img/baek-station.webp" alt=""></div>
-  <div class="scene" data-scene="race" style="--focus:30%;--focus-m:65%"><img loading="lazy" src="img/race-hero.webp?v=d679afa798" alt=""></div>
-  <div class="scene" data-scene="fruiten">
-    <img loading="lazy" src="img/fruiten_android_02_drag.jpg?v=cd3d5fd" alt="">
-    <img class="f" style="--i:1" src="img/fruit-1.png" alt="">
-    <img class="f" style="--i:2" src="img/fruit-2.png" alt="">
-    <img class="f" style="--i:3" src="img/fruit-3.png" alt="">
-    <img class="f" style="--i:4" src="img/fruit-4.png" alt="">
-    <img class="f" style="--i:5" src="img/fruit-5.png" alt="">
-    <img class="f" style="--i:6" src="img/fruit-6.png" alt="">
-    <img class="f" style="--i:7" src="img/fruit-7.png" alt="">
-    <img class="f" style="--i:8" src="img/fruit-8.png" alt="">
-    <img class="f" style="--i:9" src="img/fruit-9.png" alt="">
+<section class="pair wrap" data-label="navGames">
+  <article>
+    <a class="art" href="run-baek-suk-hee.html" data-label="runName"><img src="img/race-hero.webp?v=d679afa798" loading="lazy" alt=""></a>
+    <div class="title"><h2 data-i="runName">달려라 백숙희</h2><small data-i="shootRace">슈팅 레이싱</small></div>
+    <p data-i="runDesc">총 반동으로 달리는 휠체어 레이싱.</p>
+    <div class="actions">
+      <a class="more" data-run-demo style="display:none" target="_blank" rel="noopener noreferrer" data-i="playDemo">무료 데모 플레이</a>
+      <a class="more" href="run-baek-suk-hee.html" data-i="gameInfo">게임 소개</a>
+    </div>
+  </article>
+  <article>
+    <a class="art" href="fruiten.html"><img data-fruiten-title src="img/fruiten-title-ko.webp" width="1596" height="840" loading="lazy" alt="Fruiten"></a>
+    <div class="title"><h2>Fruiten</h2><small data-i="puzzle">퍼즐</small></div>
+    <p data-i="tenSay">딱 10이면 팔립니다.</p>
+    <div class="actions">
+      <a class="more" href="fruiten-demo/index.html" target="_blank" rel="noopener noreferrer" data-i="playDemo">무료 데모 플레이</a>
+      <a class="more" href="fruiten.html" data-i="gameInfo">게임 소개</a>
+    </div>
+  </article>
+</section>
+<section class="studio wrap">
+  <div class="letters" role="img" data-label="studio">
+    <img src="img/letter-o.svg" alt=""><img src="img/letter-rak.svg" alt="">
+    <img src="img/letter-ga.svg" alt=""><img src="img/letter-rak.svg" alt="">
   </div>
-  <a class="row on" data-scene="baek" href="fly-baek-suk-hee.html">
-    <span class="name big" data-i="baekName">날아라 백숙희</span>
-    <span class="meta"><span><span data-i="action">액션</span> · PC</span><strong data-i="freeDemo">무료 데모</strong></span>
-  </a>
-  <a class="row" data-scene="race" href="run-baek-suk-hee.html">
-    <span class="name big" data-i="runName">달려라 백숙희</span>
-    <span class="meta"><span><span data-i="shootRace">슈팅 레이싱</span> · PC</span><strong data-run-demo style="display:none" data-i="freeDemo">무료 데모</strong></span>
-  </a>
-  <a class="row" data-scene="fruiten" href="fruiten.html">
-    <span class="name big">Fruiten</span>
-    <span class="meta"><span><span data-i="puzzle">퍼즐</span> · Android / iOS</span><strong data-i="freeDemo">무료 데모</strong></span>
-  </a>
+  <div>
+    <h2 data-i="tagline">정신없이 재밌는 게임을 만듭니다.</h2>
+    <a class="more" href="about.html" data-i="navAbout">스튜디오 소개</a>
+  </div>
 </section>
-<a class="drift" href="about.html">
-  <span class="track big" lang="ko" aria-hidden="true">
-    <span>오<img src="img/letter-joy.svg" alt="">가<img src="img/letter-joy.svg" alt=""></span>
-    <span>오<img src="img/letter-joy.svg" alt="">가<img src="img/letter-joy.svg" alt=""></span>
-    <span>오<img src="img/letter-joy.svg" alt="">가<img src="img/letter-joy.svg" alt=""></span>
-    <span>오<img src="img/letter-joy.svg" alt="">가<img src="img/letter-joy.svg" alt=""></span>
-  </span>
-  <span class="drift-label" data-i="navAbout">스튜디오 소개</span>
-</a>
 </main>
 </body>
 </html>

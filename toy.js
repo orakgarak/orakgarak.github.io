@@ -18,16 +18,15 @@
   const canvas = stage.querySelector('canvas');
   const paint = canvas && canvas.getContext('2d');
   const art = granny && Object.assign(new Image(), {src: 'img/fx.webp'});
-  const gather = () => [...stage.querySelectorAll('.letter')].map((el, i) => ({
-    el, side: i % 2 ? 1 : -1, joy: el.classList.contains('joy'),
+  const gather = () => [...stage.querySelectorAll('.letter')].map(el => ({
+    el, joy: el.classList.contains('joy'),
     x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0, until: 0, holes: []
   }));
   let letters = gather();
   const me = {x: 0, y: 0, vx: 0, vy: 0, r: 0, kick: 0, heat: 0, flip: false, w: 0, h: 0};
-  const text = stage.querySelector('.stage-foot');
-  let W = 0, H = 0, floor = 0, home = [0, 0], placed = false;
+  let W = 0, H = 0, home = [0, 0];
   let aim = null, held = false, cool = 0, wisp = 0, clock = 0, flame = null;
-  let bullets = [], bits = [], sparks = [], opening = granny ? [1.1, 1.22, 1.34, 1.46, 1.58] : [], seen = false, shown = 0, demo = false;
+  let bullets = [], bits = [], sparks = [];
 
   const rnd = (low, high) => low + Math.random() * (high - low);
   const pick = list => list[Math.floor(Math.random() * list.length)];
@@ -77,25 +76,21 @@
       l.h = l.el.offsetHeight;
       l.cx = l.el.offsetLeft + l.w / 2;
       l.cy = l.el.offsetTop + l.h / 2;
-      if (!placed) l.x = l.side * W * .42;
     }
     if (granny) {
       const css = getComputedStyle(stage);
       me.w = granny.offsetWidth;
       me.h = granny.offsetHeight;
-      floor = text && H > W ? text.offsetTop : H;
       home = [W * css.getPropertyValue('--hx'), H * css.getPropertyValue('--hy')];
-      if (!placed) {
-        [me.x, me.y] = home;
-        me.flip = home[0] > W / 2;
-      }
+      [me.x, me.y] = home;
+      me.flip = home[0] > W / 2;
+      moveGranny(0);
       const ratio = Math.min(devicePixelRatio || 1, 2);
       canvas.width = W * ratio;
       canvas.height = H * ratio;
       paint.setTransform(ratio, 0, 0, ratio, 0, 0);
       paint.imageSmoothingQuality = 'high';
     }
-    placed = true;
     moveLetters(0);
   }
 
@@ -122,7 +117,7 @@
     const far = Math.hypot(dx, dy) || 1;
     dx /= far;
     dy /= far;
-    const power = Math.min(1.25, Math.max(.6, W / 1440)) * (demo ? .4 : 1);
+    const power = Math.min(1.25, Math.max(.6, W / 1440));
     me.vx -= dx * 175 * power;
     me.vy -= dy * 175 * power;
     me.heat = Math.min(1, me.heat + .16);
@@ -184,8 +179,7 @@
   }
 
   function moveLetters(dt) {
-    letters.forEach((l, i) => {
-      const sway = Math.sin(clock * 1.15 + i * Math.PI) * l.h * .026;
+    letters.forEach(l => {
       if (!granny && aim) {
         const dx = l.cx + l.x - aim[0], dy = l.cy + l.y - aim[1], d = Math.hypot(dx, dy) || 1, near = 1 - d / (l.w * .85);
         if (near > 0) {
@@ -203,7 +197,7 @@
           l.vr += me.vx / W * dt * 9;
         }
       }
-      l.vx += (-62 * (l.x - sway) - 6.4 * l.vx) * dt;
+      l.vx += (-62 * l.x - 6.4 * l.vx) * dt;
       l.vy += (-62 * l.y - 6.4 * l.vy) * dt;
       l.vr += (-55 * l.r - 5 * l.vr) * dt;
       l.x += l.vx * dt;
@@ -226,10 +220,10 @@
     me.r += (lean - me.r) * (1 - Math.exp(-dt * 13));
     me.kick *= Math.exp(-dt * 16);
     me.vx += ((home[0] - me.x) * 1.7 - me.vx * 1.15) * dt;
-    me.vy += ((home[1] + Math.sin(clock * 1.7) * 9 - me.y) * 1.7 - me.vy * 1.15) * dt;
+    me.vy += ((home[1] - me.y) * 1.7 - me.vy * 1.15) * dt;
     me.x += me.vx * dt;
     me.y += me.vy * dt;
-    const left = me.w * .36, top = me.h * .4, low = floor - me.h * .47;
+    const left = me.w * .36, top = me.h * .4, low = H - me.h * .47;
     if (me.x < left || me.x > W - left) {
       me.x = Math.max(left, Math.min(W - left, me.x));
       me.vx *= -.62;
@@ -371,20 +365,6 @@
     if (flame) drawFlame();
   }
 
-  function greet(dt) {
-    const l = letters[letters.length - 1];
-    shown += dt;
-    if (!aim && shown > opening[0] - .3) {
-      aim = [l.cx, l.cy];
-      demo = true;
-    }
-    if (shown < opening[0]) return;
-    opening.shift();
-    cool = 0;
-    shoot(aim);
-    if (demo && !opening.length) aim = null;
-  }
-
   let last = 0, frame = 0, visible = false;
   function tick(now) {
     const dt = Math.min(.033, Math.max(0, now - last) / 1000);
@@ -392,7 +372,6 @@
     clock += dt;
     moveLetters(dt);
     if (granny) {
-      if (seen && opening.length) greet(dt);
       cool -= dt;
       if (held && aim && cool <= 0) {
         cool = .115;
@@ -417,17 +396,14 @@
   };
   stage.addEventListener('pointermove', e => {
     aim = at(e);
-    demo = false;
     held = held && e.buttons > 0;
   });
   stage.addEventListener('pointerleave', () => aim = null);
   stage.addEventListener('pointerdown', e => {
     aim = at(e);
     if (!granny || e.button || e.target.closest('a')) return;
-    opening = [];
     held = true;
     cool = .115;
-    demo = false;
     shoot(aim);
   });
   // A held drag that starts on a letter image would become a native image drag and cancel the pointer.
@@ -448,8 +424,7 @@
   });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    seen = seen || entry.intersectionRatio >= .4;
     wake();
-  }, {threshold: [0, .4]}).observe(stage);
+  }).observe(stage);
   document.addEventListener('visibilitychange', wake);
 })();
