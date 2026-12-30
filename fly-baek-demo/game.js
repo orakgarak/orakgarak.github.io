@@ -16,15 +16,20 @@ var Godot=(()=>{var _scriptName=globalThis.document?.currentScript?.src;return a
   });
 
   // Draws at most 60 times a second on faster displays; the slack keeps every callback of a
-  // display that runs a little over 60 Hz.
-  const FRAME = 1000 / 62;
+  // display that runs a little over 60 Hz. scripts/world_frame_pacer.gd asks for half of
+  // that on slow devices: every second callback at 60 Hz, and thirty a second on average
+  // where the display has no even thirty (75, 144 Hz), since a frame then holds one tick.
+  const FRAME = 1000 / 62, HALF = 1000 / 30, EARLY = 3, IN_STEP = 1;
+  let half = false;
+  window.drawHalf = on => { half = on; };
   replace(_emscripten_set_main_loop, (callback, fps, forever) => {
     const draw = getWasmTableEntry(callback);
     let due = 0;
     setMainLoop(() => {
       const now = performance.now();
-      if (now < due) return;
-      due = Math.max(due + FRAME, now);
+      if (now < due - (half ? EARLY : 0)) return;
+      if (half) due = (Math.abs(now - due) < IN_STEP ? now : Math.max(due, now - HALF / 2)) + HALF;
+      else due = Math.max(due + FRAME, now);
       draw();
     }, fps, forever);
   });
@@ -128,9 +133,20 @@ var Godot=(()=>{var _scriptName=globalThis.document?.currentScript?.src;return a
     if (name === LINK_STATUS && GL.programs[id].setup) HEAP32[out >> 2] = 1;
     else _glGetProgramiv(id, name, out);
   });
+  // A 2D multimesh without colours leaves an integer in attribute 5, which 3D meshes read as
+  // their second UV. WebGL then refuses every mesh that has none, most foes among them.
+  const SECOND_UV = 5;
+  let integer = false;
+  replace(_glVertexAttribI4ui, (at, x, y, z, w) => {
+    _glVertexAttribI4ui(at, x, y, z, w);
+    if (at === SECOND_UV) integer = true;
+  });
+
   // The engine binds a program once right after linking it, to look up its uniforms; the
   // calls made then are kept for link(). Any later bind is a draw.
   replace(_glUseProgram, id => {
+    if (integer) GLctx.vertexAttrib4f(SECOND_UV, 0, 0, 0, 1);
+    integer = false;
     const program = GL.programs[id];
     if (!program?.setup) {
       if (!id && GLctx.currentProgram?.setup) GLctx.currentProgram.placed = true;
