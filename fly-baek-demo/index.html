@@ -15,12 +15,17 @@ canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}
 #screen:fullscreen{display:grid;place-items:center}
 #screen:fullscreen canvas,#screen:fullscreen #cover{width:min(100vw,177.7778vh);height:min(100vh,56.25vw);margin:auto}
 #cover{position:absolute;inset:0;background:linear-gradient(0deg,#080b16ee,#0a0c1566 66%,#080b1644),url(../img/baek-station.webp) 56% center / cover;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,3.8vh,36px)}
-#logo{width:min(48%,65vh);height:43%;object-fit:contain;filter:drop-shadow(0 6px 9px #07091566)}
+#logo{width:min(48%,65vh);height:43%;min-height:0;object-fit:contain;filter:drop-shadow(0 6px 9px #07091566)}
 button,a{font:inherit;color:inherit;background:none;text-decoration:none;cursor:pointer;border:0;padding:0}
 #play{background:#ffb13d;color:#111420;min-width:min(82%,268px);font-size:clamp(16px,2.7vh,24px);font-weight:900;padding:.62em 1.4em;box-shadow:0 4px #b95623}
 #play:not(:disabled):hover{background:#ffcc71}
 #play:disabled{cursor:wait;background:linear-gradient(to right,#ffb13d var(--ratio),#eee0c9 var(--ratio))}
 #notice{margin:0;text-align:center;text-wrap:balance;max-width:90%;font-size:clamp(12px,1.8vh,16px);text-shadow:0 2px 5px #000}
+#feedback{display:flex;align-items:center;gap:14px;font-size:clamp(12px,2vh,17px);font-weight:800}
+#feedback b{display:flex;align-items:center;gap:8px;background:#2a3454;padding:.55em 1em;box-shadow:0 3px #0c1020}
+#feedback:hover b{background:#3a4772}
+#feedback span{position:relative;background:#f3f0e9;color:#111420;padding:.4em .8em;border-radius:6px}
+#feedback span::before{content:"";position:absolute;right:100%;top:calc(50% - 6px);border:6px solid transparent;border-right-color:#f3f0e9;border-left:0}
 nav,nav a,nav button{display:flex;align-items:center;gap:8px}
 nav{justify-content:space-between;padding:0 clamp(10px,1.4vw,22px);height:52px;color:#c2bdb5;font-size:clamp(12px,1.1vw,15px)}
 nav a,nav button{min-height:42px}
@@ -30,7 +35,7 @@ nav a+a{margin-left:12px}
 nav button{margin-left:14px}
 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
 [hidden]{display:none!important}
-@media(max-width:600px),(max-height:420px){#cover{gap:10px}#logo{height:36%}#play{min-width:46%;padding:.42em 1.2em}nav a,nav button{gap:4px;margin-left:0}nav a+a{margin-left:0}nav svg{width:14px}nav{gap:10px}#discord span{display:none}}
+@media(max-width:600px),(max-height:420px){#cover{gap:10px;padding-block:8px}#logo{height:36%}#play{min-width:46%;padding:.42em 1.2em}nav a,nav button{gap:4px;margin-left:0}nav a+a{margin-left:0}nav svg{width:14px}nav{gap:10px}#discord span{display:none}}
 @media(max-width:340px){nav{gap:5px}}
 </style>
 </head>
@@ -42,13 +47,14 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
       <img id="logo" alt="날아라 백숙희">
       <button id="play" type="button"></button>
       <p id="notice" role="status"></p>
+      <a href="https://discord.gg/MNrYWnkgCM" id="feedback" target="_blank" rel="noopener"><b><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none" aria-hidden="true"><use href="#discord-mark"/></svg>Discord</b><span></span></a>
     </div>
   </div>
   <nav>
     <a href="../fly-baek-suk-hee.html" id="back" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></svg><span></span></a>
     <a href="https://godotengine.org/license/" target="_blank" rel="noopener">Godot</a>
     <a href="https://orakgarakgames.itch.io/fly-baek-suk-hee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M4 15v6h16v-6"/></svg>Windows</a>
-    <a href="https://discord.gg/3ZPFnJSmf4" id="discord" aria-label="Discord" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.6 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.04.02C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.12c.13-.1.25-.2.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1 0 .13 12.3 12.3 0 0 1-1.88.89.08.08 0 0 0-.04.11c.36.7.77 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.17-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></svg><span>Discord</span></a>
+    <a href="https://discord.gg/MNrYWnkgCM" id="discord" aria-label="Discord" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path id="discord-mark" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.6 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.04.02C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.12c.13-.1.25-.2.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1 0 .13 12.3 12.3 0 0 1-1.88.89.08.08 0 0 0-.04.11c.36.7.77 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.17-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></svg><span>Discord</span></a>
     <button id="full" type="button"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span></span></button>
   </nav>
 </main>
@@ -57,11 +63,11 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
 'use strict';
 const build = {"save":"BaekSukhee-Web-Free","bytes":59632377,"wasm":{"size":39514754,"files":["wasm-23332c6fec99ac77.bin","wasm-3994ca7066de3cb5.bin"]},"pck":{"size":97004072,"files":["pck-a1812ab563f120e9.bin","pck-03bf834a6024173e.bin","pck-9576bcc311c6e832.bin"]},"programs":"programs-e12a7acbe07438da.bin"};
 const labels = {
-  ko: ['날아라 백숙희','무료 데모 시작','클릭 또는 Enter로 시작한 뒤 게임패드도 쓸 수 있습니다.','게임 소개','전체 화면','준비 중','다시 시도','게임을 불러오지 못했습니다.','최신 브라우저와 WebGL 2가 필요합니다.','게임 종료','다시 시작','브라우저 저장소를 사용할 수 없습니다. 페이지를 닫거나 새로고침하면 진행 기록이 사라집니다.'],
-  en: ['GREAT KOREAN GRANMA: FLY, BAEK SUK-HEE!','Play free demo','Click or press Enter to start. Gamepads work in-game.','About','Fullscreen','Loading','Retry','Could not load the game.','A modern browser with WebGL 2 is required.','Game closed','Play again','Browser storage is unavailable. Closing or reloading this page will erase your progress.'],
-  ja: ['それいけ！ペク・スッキ','無料デモをプレイ','クリックかEnterで開始。ゲーム中はゲームパッドも使えます。','ゲーム紹介','全画面','準備中','再試行','ゲームを読み込めませんでした。','WebGL 2 対応の最新ブラウザが必要です。','ゲーム終了','もう一度プレイ','ブラウザに保存できません。ページを閉じるか再読み込みすると進行状況が失われます。'],
-  es: ['LA GRAN ABUELA COREANA: ¡VUELA, BAEK SUK-HEE!','Jugar la demo gratis','Haz clic o pulsa Intro para empezar. Puedes jugar con mando.','Información','Pantalla completa','Cargando','Reintentar','No se pudo cargar el juego.','Se requiere un navegador moderno con WebGL 2.','Juego cerrado','Volver a jugar','No se puede guardar en el navegador. Si cierras o recargas la página, perderás tu progreso.'],
-  zh: ['飞吧！白淑姬','开始免费试玩','点击或按回车键开始，进入游戏后可使用手柄。','游戏介绍','全屏','加载中','重试','无法加载游戏。','请使用支持 WebGL 2 的新版浏览器。','游戏已退出','再玩一次','浏览器存储不可用。关闭或刷新页面后，游戏进度将丢失。']
+  ko: ['날아라 백숙희','무료 데모 시작','클릭 또는 Enter로 시작한 뒤 게임패드도 쓸 수 있습니다.','게임 소개','전체 화면','준비 중','다시 시도','게임을 불러오지 못했습니다.','최신 브라우저와 WebGL 2가 필요합니다.','게임 종료','다시 시작','브라우저 저장소를 사용할 수 없습니다. 페이지를 닫거나 새로고침하면 진행 기록이 사라집니다.','피드백을 남겨 주세요'],
+  en: ['GREAT KOREAN GRANMA: FLY, BAEK SUK-HEE!','Play free demo','Click or press Enter to start. Gamepads work in-game.','About','Fullscreen','Loading','Retry','Could not load the game.','A modern browser with WebGL 2 is required.','Game closed','Play again','Browser storage is unavailable. Closing or reloading this page will erase your progress.','Share your feedback'],
+  ja: ['それいけ！ペク・スッキ','無料デモをプレイ','クリックかEnterで開始。ゲーム中はゲームパッドも使えます。','ゲーム紹介','全画面','準備中','再試行','ゲームを読み込めませんでした。','WebGL 2 対応の最新ブラウザが必要です。','ゲーム終了','もう一度プレイ','ブラウザに保存できません。ページを閉じるか再読み込みすると進行状況が失われます。','ご意見お待ちしています'],
+  es: ['LA GRAN ABUELA COREANA: ¡VUELA, BAEK SUK-HEE!','Jugar la demo gratis','Haz clic o pulsa Intro para empezar. Puedes jugar con mando.','Información','Pantalla completa','Cargando','Reintentar','No se pudo cargar el juego.','Se requiere un navegador moderno con WebGL 2.','Juego cerrado','Volver a jugar','No se puede guardar en el navegador. Si cierras o recargas la página, perderás tu progreso.','Danos tu opinión'],
+  zh: ['飞吧！白淑姬','开始免费试玩','点击或按回车键开始，进入游戏后可使用手柄。','游戏介绍','全屏','加载中','重试','无法加载游戏。','请使用支持 WebGL 2 的新版浏览器。','游戏已退出','再玩一次','浏览器存储不可用。关闭或刷新页面后，游戏进度将丢失。','请留下你的意见']
 };
 let pref = new URLSearchParams(location.search).get('lang');
 try { pref ||= localStorage.getItem('lang'); } catch {}
@@ -76,6 +82,7 @@ $('logo').src = `../img/baek-logo-${lang}.png`;
 $('logo').alt = canvas.ariaLabel = t[0];
 $('back').href += '?lang=' + lang;
 $('back').querySelector('span').textContent = t[3];
+$('feedback').querySelector('span').textContent = t[12];
 full.querySelector('span').textContent = t[4];
 full.hidden = !document.fullscreenEnabled;
 full.onclick = async () => {
