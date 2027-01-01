@@ -79,7 +79,7 @@ var Godot=(()=>{var _scriptName=globalThis.document?.currentScript?.src;return a
   function link(program) {
     const shaders = [[VERTEX_SHADER, program.vertex], [FRAGMENT_SHADER, program.fragment]].map(([type, code]) => {
       const shader = GLctx.createShader(type);
-      GLctx.shaderSource(shader, code);
+      GLctx.shaderSource(shader, window.declareGlobals(code));
       GLctx.compileShader(shader);
       GLctx.attachShader(program, shader);
       return shader;
