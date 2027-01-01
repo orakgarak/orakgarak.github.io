@@ -177,7 +177,8 @@ document.querySelectorAll('[data-scene]').forEach(scene=>{
       scene.classList.add('on');
     };
     image.onerror=stopPreview;
-    image.src=`img/${scene.dataset.scene}-play.gif?v=20261231`;
+    const version=scene.dataset.scene==='race'?'404f8fb09d':'20261231';
+    image.src=`img/${scene.dataset.scene}-play.gif?v=${version}`;
   }
   function stop(){if(preview?.scene===scene)stopPreview()}
   button.onclick=()=>preview?.scene===scene?stop():play();
