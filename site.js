@@ -205,7 +205,7 @@ document.addEventListener('site-motion',e=>{if(!e.detail)stopPreview()});
 
 const page=location.pathname.split('/').pop()||'index.html';
 const demo=document.querySelector('[data-run-demo]');
-const runDemoUrl=location.protocol==='file:'?'http://127.0.0.1:8081/':'https://tigers-induced-reduced-carey.trycloudflare.com/';
+const runDemoUrl=location.protocol==='file:'?'http://127.0.0.1:8081/':'https://postage-tenant-bonus-hong.trycloudflare.com/';
 if(demo&&runDemoUrl){
   const splash=new Image();
   splash.referrerPolicy='no-referrer';

@@ -118,7 +118,6 @@ a.art:hover img,.strip button:hover img{filter:brightness(1.09)}
 .cover{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);padding-block:var(--space)}
 .cover .logo{width:min(285px,68%);object-fit:contain;object-position:left center}
 .cover .actions{margin-top:24px}
-.cover .actions:has([data-run-demo]:not([href])){display:none}
 .say,.rally,.start,.next{border-top:1px solid var(--line);padding-block:var(--space)}
 .say h2,.rally h2,.start h2{font-size:clamp(30px,3.4vw,52px);line-height:1.23;font-weight:800}
 .brief,.rally h2+p{color:var(--dim)}
